@@ -1,0 +1,209 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>
+/* Grafiki na Instagram/Facebook, seria 3 (posty 11–20).
+   Kwadrat 1080×1080. Siatka IG pokazuje środek 810×1080 (x 135–945),
+   więc cała treść mieści się w kolumnie x 165–915. Render: tools/render-social.mjs */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.post{width:1080px;height:1080px;position:relative;overflow:hidden;color:#f5eff5;font-family:Inter,sans-serif;
+  background:radial-gradient(ellipse at 50% 28%,#4a2a4d 0%,transparent 58%),radial-gradient(ellipse at 50% 100%,#3d2440 0%,transparent 55%),linear-gradient(170deg,#241b25,#1a141b 60%,#120e13);margin-bottom:20px}
+.stars{position:absolute;inset:0;background-image:
+ radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 28% 8%,#f3dff3 50%,transparent 51%),
+ radial-gradient(2px 2px at 82% 14%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 67% 26%,#fff 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 92% 44%,#f3dff3 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 52%,#fff 50%,transparent 51%),
+ radial-gradient(1.8px 1.8px at 18% 78%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 45% 92%,#f3dff3 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 88% 82%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 55% 6%,#fff 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 35% 40%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 74% 62%,#fff 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 4% 30%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 96% 70%,#f3dff3 50%,transparent 51%);opacity:.85}
+.eyebrow{font-size:22px;letter-spacing:7px;text-transform:uppercase;color:#d9b8da;text-align:center}
+h1,h2{font-family:Caladea,'DejaVu Serif',serif;font-weight:normal;text-align:center;color:#fff;line-height:1.08}
+h1{font-size:74px} h2{font-size:58px}
+.sub{font-size:26px;line-height:1.42;color:#d6c8d5;text-align:center}
+.cta{display:inline-block;background:linear-gradient(135deg,#a24fa3,#7a3a7b);color:#fff;font-size:29px;padding:17px 42px;border-radius:60px;
+  box-shadow:0 12px 40px rgba(148,70,149,.55);font-family:Caladea,serif;letter-spacing:1px}
+.small{font-size:20px;letter-spacing:5px;text-transform:uppercase;color:#d9b8da;text-align:center}
+.center{position:absolute;left:165px;right:165px;text-align:center}
+.card{position:absolute;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.card.back{background:url(file:///home/user/moontasia-pl/assets/card-back.svg) center/cover}
+.card.face{background:#f4ecd9 center/90% auto no-repeat;border:4px solid #d9b8da}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(148,70,149,.45),transparent 65%)}
+.moon{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 38%,#fff,#f1e2f1 45%,#cfa9d0);filter:drop-shadow(0 0 30px rgba(217,184,218,.6))}
+.num{position:absolute;width:72px;height:72px;border-radius:50%;background:#944695;color:#fff;font-family:Caladea,serif;font-size:42px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(148,70,149,.3),0 10px 30px rgba(0,0,0,.5)}
+.box{background:rgba(148,70,149,.16);border:1px solid rgba(217,184,218,.25);border-radius:18px;padding:16px 20px}
+.grid2{position:absolute;left:165px;right:165px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2 .box b{display:block;font-family:Caladea,serif;font-weight:normal;font-size:31px;color:#fff;margin-bottom:4px}
+.grid2 .box span{font-size:22px;color:#d6c8d5;line-height:1.35}
+.grid2 .box i{font-style:normal;font-size:34px;color:#c27bbd;float:right;font-family:'DejaVu Sans',sans-serif}
+.list{position:absolute;left:150px;right:150px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:22px}
+.list div{display:flex;gap:12px;align-items:flex-start;font-size:23px;line-height:1.28;color:#e9dfe9}
+.list div s{text-decoration:none;font-size:30px;color:#c27bbd;width:34px;flex:none;text-align:center;font-family:'DejaVu Sans',sans-serif;line-height:1}
+.list div b{display:block;font-family:Caladea,serif;font-weight:normal;font-size:29px;color:#d9b8da}
+.steps{position:absolute;left:165px;right:165px;display:flex;flex-direction:column;gap:14px}
+.steps div{display:flex;gap:18px;align-items:center;font-size:24px;line-height:1.35;color:#e9dfe9}
+.steps div em{font-style:normal;flex:none;width:58px;height:58px;border-radius:50%;background:#944695;display:flex;align-items:center;justify-content:center;font-family:Caladea,serif;font-size:32px;color:#fff}
+.formula{font-family:Caladea,serif;font-size:40px;color:#fff;text-align:center}
+.formula a{font-family:"DejaVu Sans",sans-serif;font-size:.8em;color:#d9b8da}
+.formula small{display:block;font-family:Inter,sans-serif;font-size:21px;color:#d9b8da;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+.trio3{position:absolute;left:165px;right:165px;display:flex;justify-content:space-between}
+.trio3 > div{width:236px;text-align:center}
+.trio3 .ic{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;
+  background:rgba(148,70,149,.2);border:1px solid rgba(217,184,218,.35);color:#f1e2f1;font-family:'DejaVu Sans',sans-serif}
+.trio3 b{display:block;font-family:Caladea,serif;font-weight:normal;font-size:34px;color:#fff;margin-bottom:6px}
+.trio3 span{font-size:20px;color:#d6c8d5;line-height:1.35}
+.heart{position:absolute;color:#e59ac4;font-family:'DejaVu Sans',sans-serif;filter:drop-shadow(0 0 14px rgba(229,154,196,.6))}
+</style></head><body>
+
+<!-- 11. Andrzejki (promo bloga) -->
+<section class="post" id="p11"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ 29 listopada ✦</p></div>
+ <div class="center" style="top:125px"><h1>Wróżby<br>andrzejkowe</h1></div>
+ <div class="center" style="top:300px"><p class="sub">Karteczki pod poduszką, lanie wosku, buty do drzwi i tarot.<br>Co Ci wywróżą tegoroczne andrzejki?</p></div>
+ <div class="glow" style="width:700px;height:520px;left:190px;top:400px"></div>
+ <svg style="position:absolute;left:340px;top:420px" width="400" height="400" viewBox="0 0 400 400">
+  <defs><radialGradient id="fl" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#f6c66b"/><stop offset="1" stop-color="#f6c66b" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="200" cy="360" rx="170" ry="26" fill="rgba(0,0,0,.35)"/>
+  <rect x="150" y="170" width="100" height="190" rx="10" fill="#efe2ef"/><rect x="150" y="170" width="100" height="22" rx="10" fill="#fff"/>
+  <path d="M200 170 v-22" stroke="#3b2a3b" stroke-width="4"/>
+  <ellipse cx="200" cy="110" rx="34" ry="58" fill="url(#fl)"/><ellipse cx="200" cy="124" rx="11" ry="22" fill="#fffbe9"/>
+  <g transform="translate(40 300) rotate(-24)"><circle r="26" fill="none" stroke="#d9b8da" stroke-width="9"/><rect x="22" y="-6" width="90" height="12" rx="4" fill="#d9b8da"/><rect x="92" y="6" width="12" height="20" fill="#d9b8da"/><rect x="74" y="6" width="10" height="14" fill="#d9b8da"/></g>
+  <path d="M330 300 c-14-20-44-6-28 18 l28 26 l28-26 c16-24-14-38-28-18z" fill="#e59ac4" opacity=".9"/>
+ </svg>
+ <div class="center" style="top:878px"><span class="cta">moontasia.pl/blog</span></div>
+</section>
+
+<!-- 12. Znaki zodiaku na andrzejkach (rozrywka) -->
+<section class="post" id="p12"><div class="stars"></div>
+ <div class="center" style="top:62px"><p class="eyebrow">✦ Andrzejki ✦</p></div>
+ <div class="center" style="top:102px"><h2 style="font-size:52px">Znaki zodiaku<br>na andrzejkach</h2></div>
+ <div class="list" style="top:245px">
+  <div><s>♈︎</s><span><b>Baran</b>leje wosk, zanim ktoś powie „start”</span></div>
+  <div><s>♎︎</s><span><b>Waga</b>nie umie wybrać, którą karteczkę wylosować</span></div>
+  <div><s>♉︎</s><span><b>Byk</b>przyszedł głównie na pączki</span></div>
+  <div><s>♏︎</s><span><b>Skorpion</b>już zna wynik. Wróżby to formalność</span></div>
+  <div><s>♊︎</s><span><b>Bliźnięta</b>wymyślają wróżby na bieżąco</span></div>
+  <div><s>♐︎</s><span><b>Strzelec</b>wosk pokazał podróż. Bilet już kupiony</span></div>
+  <div><s>♋︎</s><span><b>Rak</b>wzrusza się przy cieniu na ścianie</span></div>
+  <div><s>♑︎</s><span><b>Koziorożec</b>robi tabelkę z wynikami</span></div>
+  <div><s>♌︎</s><span><b>Lew</b>jego but pierwszy przekroczył próg. Oczywiście</span></div>
+  <div><s>♒︎</s><span><b>Wodnik</b>wróży z wosku w kształcie UFO</span></div>
+  <div><s>♍︎</s><span><b>Panna</b>sprząta wosk ze stołu</span></div>
+  <div><s>♓︎</s><span><b>Ryby</b>wiedziały wszystko już wczoraj, we śnie</span></div>
+ </div>
+ <div class="center" style="top:955px"><p class="small">Oznacz swój znak ✦ moontasia.pl</p></div>
+</section>
+
+<!-- 13. Wybierz kartę: grudzień (rozrywka) -->
+<section class="post" id="p13"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ Wybierz kartę ✦</p></div>
+ <div class="center" style="top:125px"><h1 style="font-size:66px">Jaka energia czeka<br>Cię w grudniu?</h1></div>
+ <div class="center" style="top:290px"><p class="sub" style="font-size:25px">Zamknij oczy, weź oddech i wybierz: 1, 2 czy 3?</p></div>
+ <div class="glow" style="width:820px;height:560px;left:130px;top:360px"></div>
+ <div class="card back" style="left:180px;top:400px;width:210px;height:368px;transform:rotate(-6deg)"></div>
+ <div class="card back" style="left:435px;top:380px;width:210px;height:368px"></div>
+ <div class="card back" style="left:690px;top:400px;width:210px;height:368px;transform:rotate(6deg)"></div>
+ <div class="num" style="left:249px;top:735px">1</div>
+ <div class="num" style="left:504px;top:715px">2</div>
+ <div class="num" style="left:759px;top:735px">3</div>
+ <div class="center" style="top:850px"><p class="sub" style="font-size:24px">Napisz numer w komentarzu ✦ odpowiedź w opisie</p></div>
+ <div class="center" style="top:930px"><p class="small">moontasia.pl</p></div>
+</section>
+
+<!-- 14. Karta roku 2027 (promo) -->
+<section class="post" id="p14"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ Karta roku ✦</p></div>
+ <div class="center" style="top:125px"><h1 style="font-size:66px">Jaka karta tarota<br>czeka Cię w 2027?</h1></div>
+ <div class="glow" style="width:700px;height:560px;left:190px;top:300px"></div>
+ <div class="card back" style="left:300px;top:330px;width:190px;height:333px;transform:rotate(-8deg)"></div>
+ <div class="card face" style="left:590px;top:330px;width:190px;height:333px;transform:rotate(8deg);background-image:url(file:///home/user/moontasia-pl/karty/m/18-the-star.webp)"></div>
+ <div class="center" style="top:470px"><span style="font-size:60px;color:#d9b8da">→</span></div>
+ <div class="center box" style="top:700px;padding:20px"><p class="formula"><small>Jak policzyć?</small>dzień + miesiąc + 2027<br><span style="font-size:26px;color:#d6c8d5;font-family:Inter,sans-serif">sumuj cyfry, aż wyjdzie liczba od 1 do 21</span></p></div>
+ <div class="center" style="top:905px"><span class="cta">moontasia.pl/karta-urodzenia</span></div>
+</section>
+
+<!-- 15. Wielka trójka (edukacja) -->
+<section class="post" id="p15"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ Astrologia ✦</p></div>
+ <div class="center" style="top:125px"><h1 style="font-size:68px">Twoja wielka<br>trójka</h1></div>
+ <div class="center" style="top:300px"><p class="sub" style="font-size:25px">Znak zodiaku to dopiero jedna trzecia historii.</p></div>
+ <div class="trio3" style="top:400px">
+  <div><div class="ic">☉</div><b>Słońce</b><span>kim jesteś<br>i co daje Ci energię</span></div>
+  <div><div class="ic">☽</div><b>Księżyc</b><span>co czujesz<br>i czego potrzebujesz</span></div>
+  <div><div class="ic">↑</div><b>Ascendent</b><span>jak widzą Cię inni<br>na pierwszy rzut oka</span></div>
+ </div>
+ <div class="center" style="top:770px"><p class="sub" style="font-size:24px">Napisz w komentarzu swoją trójkę,<br>np. ☉ Lew ☽ Ryby ↑ Panna</p></div>
+ <div class="center" style="top:905px"><span class="cta">Oblicz na moontasia.pl</span></div>
+</section>
+
+<!-- 16. Liczba drogi życia (promo) -->
+<section class="post" id="p16"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ Numerologia ✦</p></div>
+ <div class="center" style="top:125px"><h1 style="font-size:66px">Jaka jest Twoja<br>liczba drogi życia?</h1></div>
+ <div class="center box" style="top:320px;padding:24px 20px"><p class="formula" style="font-size:34px"><small>Przykład: 29.11.1987</small>29 <a>→</a> 11 &nbsp;·&nbsp; 11 &nbsp;·&nbsp; 1987 <a>→</a> 25 <a>→</a> 7<br>11 + 11 + 7 = 29 <a>→</a> <span style="color:#e59ac4">11</span></p></div>
+ <div class="grid2" style="top:560px;grid-template-columns:repeat(4,1fr);gap:10px">
+  <div class="box" style="text-align:center;padding:12px 6px"><b>1</b><span>lider</span></div>
+  <div class="box" style="text-align:center;padding:12px 6px"><b>3</b><span>twórca</span></div>
+  <div class="box" style="text-align:center;padding:12px 6px"><b>7</b><span>mędrzec</span></div>
+  <div class="box" style="text-align:center;padding:12px 6px"><b>11</b><span>inspirator</span></div>
+ </div>
+ <div class="center" style="top:730px"><p class="sub" style="font-size:24px">Od 1 do 9 oraz liczby mistrzowskie 11, 22 i 33.<br>Jaka wyszła Tobie? Napisz w komentarzu.</p></div>
+ <div class="center" style="top:880px"><span class="cta">moontasia.pl/liczba-drogi-zycia</span></div>
+</section>
+
+<!-- 17. Cztery kolory tarota (edukacja) -->
+<section class="post" id="p17"><div class="stars"></div>
+ <div class="center" style="top:70px"><p class="eyebrow">✦ Tarot od podstaw ✦</p></div>
+ <div class="center" style="top:112px"><h2 style="font-size:56px">Co oznaczają<br>kolory tarota?</h2></div>
+ <div class="grid2" style="top:280px">
+  <div class="box"><i>♡</i><b>Kielichy</b><span>Woda · uczucia, miłość, relacje, intuicja</span></div>
+  <div class="box"><i>⚔</i><b>Miecze</b><span>Powietrze · myśli, decyzje, rozmowy, konflikty</span></div>
+  <div class="box"><i>✦</i><b>Buławy</b><span>Ogień · pasja, działanie, ambicja, energia</span></div>
+  <div class="box"><i>⛤</i><b>Pentakle</b><span>Ziemia · pieniądze, praca, dom, zdrowie</span></div>
+ </div>
+ <div class="center" style="top:640px"><p class="sub" style="font-size:24px">Dużo jednego koloru w rozkładzie?<br>To podpowiedź, w jakim obszarze życia leży odpowiedź.</p></div>
+ <div class="center" style="top:800px"><span class="cta">Znaczenia 78 kart: moontasia.pl</span></div>
+</section>
+
+<!-- 18. Najlepiej dobrane znaki (promo zgodności) -->
+<section class="post" id="p18"><div class="stars"></div>
+ <div class="center" style="top:70px"><p class="eyebrow">✦ Zgodność znaków ✦</p></div>
+ <div class="center" style="top:112px"><h2 style="font-size:56px">Które znaki zodiaku<br>do siebie pasują?</h2></div>
+ <div class="grid2" style="top:280px">
+  <div class="box"><b>Ogień</b><span>Baran, Lew, Strzelec<br>najlepiej z ogniem i powietrzem</span></div>
+  <div class="box"><b>Ziemia</b><span>Byk, Panna, Koziorożec<br>najlepiej z ziemią i wodą</span></div>
+  <div class="box"><b>Powietrze</b><span>Bliźnięta, Waga, Wodnik<br>najlepiej z powietrzem i ogniem</span></div>
+  <div class="box"><b>Woda</b><span>Rak, Skorpion, Ryby<br>najlepiej z wodą i ziemią</span></div>
+ </div>
+ <div class="center" style="top:660px"><p class="sub" style="font-size:24px">Oznacz osobę, z którą chcesz sprawdzić zgodność 💜</p></div>
+ <div class="center" style="top:790px"><span class="cta">moontasia.pl/zgodnosc-znakow</span></div>
+</section>
+
+<!-- 19. Rytuał na pełnię (edukacja) -->
+<section class="post" id="p19"><div class="stars"></div>
+ <div class="moon" style="width:120px;height:120px;left:480px;top:70px"></div>
+ <div class="center" style="top:215px"><h2 style="font-size:58px">Rytuał na pełnię<br>w 3 krokach</h2></div>
+ <div class="steps" style="top:400px">
+  <div><em>1</em><span>Zapisz, co udało Ci się w tym cyklu i za co jesteś wdzięczna/y.</span></div>
+  <div><em>2</em><span>Na osobnej kartce zapisz, co chcesz puścić: lęk, nawyk, urazę.</span></div>
+  <div><em>3</em><span>Wylosuj kartę z pytaniem: „Co zabrać ze sobą dalej?”</span></div>
+ </div>
+ <div class="center" style="top:720px"><p class="sub" style="font-size:23px">Kartkę z tym, co puszczasz, podrzyj albo bezpiecznie spal.</p></div>
+ <div class="center" style="top:840px"><span class="cta">Więcej rytuałów: moontasia.pl</span></div>
+</section>
+
+<!-- 20. 78 kart (edukacja) -->
+<section class="post" id="p20"><div class="stars"></div>
+ <div class="center" style="top:78px"><p class="eyebrow">✦ Czy wiesz, że… ✦</p></div>
+ <div class="center" style="top:120px"><h1 style="font-size:130px;line-height:1">78</h1></div>
+ <div class="center" style="top:265px"><p class="sub">tyle kart ma talia tarota</p></div>
+ <div class="glow" style="width:820px;height:460px;left:130px;top:340px"></div>
+ <div class="card face" style="left:200px;top:370px;width:160px;height:280px;transform:rotate(-10deg);background-image:url(file:///home/user/moontasia-pl/karty/m/01-the-fool.webp)"></div>
+ <div class="card face" style="left:340px;top:350px;width:160px;height:280px;transform:rotate(-3deg);background-image:url(file:///home/user/moontasia-pl/karty/m/22-the-world.webp)"></div>
+ <div class="card face" style="left:580px;top:350px;width:160px;height:280px;transform:rotate(3deg);background-image:url(file:///home/user/moontasia-pl/karty/m/51-ace-of-cups.webp)"></div>
+ <div class="card face" style="left:720px;top:370px;width:160px;height:280px;transform:rotate(10deg);background-image:url(file:///home/user/moontasia-pl/karty/m/37-ace-of-wands.webp)"></div>
+ <div class="grid2" style="top:690px">
+  <div class="box" style="text-align:center"><b>22</b><span>Wielkie Arkana:<br>ważne lekcje życia</span></div>
+  <div class="box" style="text-align:center"><b>56</b><span>Małe Arkana:<br>codzienne sprawy</span></div>
+ </div>
+ <div class="center" style="top:900px"><p class="small">Twoja ulubiona karta? ✦ moontasia.pl</p></div>
+</section>
+</body></html>
