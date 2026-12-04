@@ -146,7 +146,7 @@ details.tech p{margin-top:6px}
 .tool-links small{color:var(--text-dim);font-size:.85rem}
 @media (max-width:520px){.compat-score{width:104px;height:104px}.compat-score b{font-size:1.4rem}.compat-sign span{font-size:2rem}}
 /* wyniki nie chowają się pod przyklejonym menu po przewinięciu */
-#s-result,#c-result,#a-result,#m-result,#b-result,#l-result,#z-res,#k-result,#ch-result{scroll-margin-top:110px}
+#s-result,#c-result,#a-result,#m-result,#b-result,#l-result,#z-res,#k-result,#ch-result,#n-result{scroll-margin-top:110px}
 
 /* ---------- tarot tak/nie z 3 kart ---------- */
 .verdict-badge{display:inline-block;padding:10px 28px;border-radius:30px;font-size:1.3rem;letter-spacing:.5px;border:2px solid}

@@ -7,9 +7,12 @@
     return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   }
   function wrap(ctx, text, x, y, maxW, lh) {
-    const words = String(text).split(" "); let line = "", lines = [];
-    for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
-    if (line) lines.push(line);
+    const lines = [];
+    for (const para of String(text).split("\n")) {
+      let line = "";
+      for (const w of para.split(" ")) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+      if (line) lines.push(line);
+    }
     lines.forEach((l, i) => ctx.fillText(l, x, y + i * lh));
     return lines.length * lh;
   }

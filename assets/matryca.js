@@ -787,7 +787,7 @@ document.getElementById("a-go")?.addEventListener("click",()=>{
        <p>Długość ekliptyczna ascendentu: ${res.asc.toFixed(2)}°, MC: ${res.mc.toFixed(2)}°, Słońca: ${res.sun.toFixed(2)}°.
        Lokalny czas gwiazdowy (RAMC): ${res.lst.toFixed(3)}°, nachylenie ekliptyki: ${res.eps.toFixed(4)}°,
        przesunięcie UTC: ${offset>=0?"+":""}${(+offset).toFixed(2)} h.</p></details>`;
-  window.MT_SHARE={title:"Moja wielka trójka",value:"↑ "+zA.name+"  ☉ "+zS.name+(typeof moonLongitudeDeg==="function"?"  ☽ "+zodiacOf(moonLongitudeDeg(res.jd)).name:""),sub:"ascendent · Słońce · Księżyc",icon:"✦",url:"moontasia.pl/ascendent"};
+  window.MT_SHARE={title:"Moja wielka trójka",value:"↑ "+zA.name+"\n☉ "+zS.name+(typeof moonLongitudeDeg==="function"?"\n☽ "+zodiacOf(moonLongitudeDeg(res.jd)).name:""),sub:"ascendent · Słońce · Księżyc",icon:"✦",url:"moontasia.pl/ascendent"};
   document.getElementById("a-result").style.display="block";
   document.getElementById("a-result").scrollIntoView({behavior:"smooth"});
 });

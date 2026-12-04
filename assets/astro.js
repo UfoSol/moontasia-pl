@@ -427,3 +427,26 @@ document.getElementById("ch-go")?.addEventListener("click",()=>{
   document.getElementById("ch-result").style.display="block";
   document.getElementById("ch-result").scrollIntoView({behavior:"smooth"});
 });
+
+// ================= NUMEROLOGIA IMIENIA (system pitagorejski) =================
+const NAME_VAL = {a:1,j:1,s:1,b:2,k:2,t:2,c:3,l:3,u:3,d:4,m:4,v:4,e:5,n:5,w:5,f:6,o:6,x:6,g:7,p:7,y:7,h:8,q:8,z:8,i:9,r:9};
+const PL_BASE = {"ą":"a","ć":"c","ę":"e","ł":"l","ń":"n","ó":"o","ś":"s","ź":"z","ż":"z"};
+const VOWELS = new Set(["a","e","i","o","u","y"]);
+document.getElementById("n-go")?.addEventListener("click",()=>{
+  const err=document.getElementById("n-err"); err.textContent="";
+  const raw=document.getElementById("n-name").value.trim();
+  const letters=[...raw.toLowerCase()].map(ch=>PL_BASE[ch]||ch).filter(ch=>NAME_VAL[ch]);
+  if(letters.length<2){ err.textContent="Wpisz imię (i nazwisko), np. Anna Kowalska."; return; }
+  const sum=f=>letters.filter(f).reduce((s,ch)=>s+NAME_VAL[ch],0);
+  const all=sum(()=>true), vow=sum(ch=>VOWELS.has(ch)), con=sum(ch=>!VOWELS.has(ch));
+  const ex=reduceMaster(all), so=reduceMaster(vow||0), pe=reduceMaster(con||0);
+  const roles=[["Liczba imienia (ekspresji)",ex,all,"Twoje talenty i to, jak działasz w świecie."],["Liczba duszy",so,vow,"Czego naprawdę pragniesz w głębi serca (samogłoski)."],["Liczba osobowości",pe,con,"Jak widzą Cię inni na pierwszy rzut oka (spółgłoski)."]];
+  document.getElementById("n-cards").innerHTML=roles.map(([t,v],k)=>`<div class="infocard${k===0?" sun-card":""}">${k===0?'<span class="sun-badge">Najważniejsza</span>':""}<h3>${t}</h3><div class="lp-num" style="font-size:3.2rem">${v||"–"}</div><div class="big" style="font-size:1.1rem">${v?LP_DESC[v].t:""}</div></div>`).join("");
+  document.getElementById("n-desc").innerHTML=
+    `<p class="calc-line">${letters.map(ch=>ch.toUpperCase()+"="+NAME_VAL[ch]).join(" ")}</p>`+
+    roles.filter(r=>r[1]).map(([t,v,s,role])=>`<h2 class="sec">${t}: ${v} – ${LP_DESC[v].t}</h2><p><i>${role}</i> Suma: ${s} → ${v}.</p><p>${LP_DESC[v].d}</p><div class="asc-sections"><div><h4>Mocne strony</h4><p>${LP_DESC[v].plus}</p></div><div><h4>Wyzwania</h4><p>${LP_DESC[v].minus}</p></div></div>`).join("")+
+    `<p style="margin-top:14px">Połącz wynik z datą urodzenia: sprawdź swoją <a href="/liczba-drogi-zycia/">liczbę drogi życia</a> i <a href="/matryca/">matrycę przeznaczenia</a>.</p>`;
+  window.MT_SHARE={title:"Numerologia imienia",value:raw.split(" ")[0]+": "+ex+" · "+LP_DESC[ex].t,sub:"dusza "+(so||"–")+" · osobowość "+(pe||"–"),icon:String(ex),url:"moontasia.pl/numerologia-imienia"};
+  document.getElementById("n-result").style.display="block";
+  document.getElementById("n-result").scrollIntoView({behavior:"smooth"});
+});

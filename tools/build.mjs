@@ -253,6 +253,7 @@ ${MODAL}`;
     ICON_BOOK: '<svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg>',
     ICON_MATRIX: '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/><path d="M12 2l10 10-10 10L2 12z"/><circle cx="12" cy="12" r="2"/></svg>',
     ICON_HEART: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    ICON_MOONS: '<svg viewBox="0 0 24 24"><path d="M15 4a8 8 0 1 0 5 14A9 9 0 0 1 15 4z"/><path d="M5 5l.5 1.5L7 7l-1.5.5L5 9l-.5-1.5L3 7l1.5-.5z"/></svg>',
     ICON_SUN: '<svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M6.5 17a5.5 5.5 0 0 1 11 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg>',
   };
   const SIGNS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
@@ -277,7 +278,7 @@ ${MODAL}`;
     .replace("{{ZODIAC}}", zodiac).replace("{{DECK}}", deck).replace("{{LATEST_POSTS}}", latest).replace("{{FAQ}}", faq.html)
     .replace("{{NEWSLETTER}}", NL_ON ? `<section class="home-section">${newsletterForm("home", "Księżycowy newsletter",
       "Przypomnienia o pełni i nowiu z krótkim rytuałem, karta tygodnia i nowe poradniki o tarocie. Prosto na Twoją skrzynkę, bez spamu.")}</section>` : "");
-  for (const [k, v] of Object.entries(ICONS)) body = body.replace(`{{${k}}}`, v);
+  for (const [k, v] of Object.entries(ICONS)) body = body.replaceAll(`{{${k}}}`, v);
   write("index.html", page({
     path: "/",
     title: "Tarot za darmo online – darmowy tarot po polsku | Moontasia",

@@ -9,6 +9,46 @@ const cityRow = id => `<div class="fld"><label for="${id}">Miejsce urodzenia</la
 
 export const ASTRO_PAGES = [
   {
+    path: "/numerologia-imienia/",
+    crumb: "Numerologia imienia",
+    menu: ["Numerologia imienia", "liczba imienia, duszy i osobowości"],
+    title: "Numerologia imienia – kalkulator liczby imienia i nazwiska | Moontasia",
+    description: "Darmowy kalkulator numerologii imienia: wpisz imię i nazwisko, a poznasz liczbę imienia (ekspresji), liczbę duszy i liczbę osobowości z opisem. Polskie litery uwzględnione.",
+    h1: "Numerologia imienia – kalkulator",
+    aka: "liczba imienia · liczba duszy · liczba osobowości · numerologia nazwiska",
+    lead: "Każda litera ma w numerologii swoją wartość. Wpisz imię i nazwisko, a kalkulator policzy trzy liczby: imienia, duszy i osobowości, i wyjaśni, co mówią o Tobie.",
+    form: `<div class="frm">
+        <div class="fld" style="min-width:280px"><label for="n-name">Imię i nazwisko</label><input type="text" id="n-name" placeholder="np. Anna Kowalska" autocomplete="name"></div>
+        <button class="go" id="n-go">Oblicz</button>
+      </div>
+      <p class="hint" style="text-align:center">Wpisz imię i nazwisko, którego używasz na co dzień, albo pełne imię z aktu urodzenia. Możesz porównać oba wyniki.</p>
+      <div class="err" id="n-err"></div>`,
+    result: `<div id="n-result" style="display:none"><div class="ascres" id="n-cards"></div><div class="panel" id="n-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
+    article: `
+    <h2>Jak liczy się numerologię imienia?</h2>
+    <p>W systemie pitagorejskim każdej literze przypisuje się cyfrę od 1 do 9:</p>
+    <ul>
+      <li><strong>1:</strong> A, J, S · <strong>2:</strong> B, K, T · <strong>3:</strong> C, L, U</li>
+      <li><strong>4:</strong> D, M, V · <strong>5:</strong> E, N, W · <strong>6:</strong> F, O, X</li>
+      <li><strong>7:</strong> G, P, Y · <strong>8:</strong> H, Q, Z · <strong>9:</strong> I, R</li>
+    </ul>
+    <p>Polskie litery liczymy jak ich podstawowe odpowiedniki: Ą jak A, Ł jak L, Ś jak S, Ż i Ź jak Z itd. Sumę redukujemy do jednej cyfry, zostawiając liczby mistrzowskie 11, 22 i 33.</p>
+    <h2>Trzy liczby imienia</h2>
+    <ul>
+      <li><strong>Liczba imienia (ekspresji):</strong> suma wszystkich liter. Opisuje Twoje talenty i to, jak działasz w świecie.</li>
+      <li><strong>Liczba duszy:</strong> suma samogłosek (A, E, I, O, U, Y). Mówi o tym, czego pragniesz w głębi serca.</li>
+      <li><strong>Liczba osobowości:</strong> suma spółgłosek. Pokazuje, jak widzą Cię inni.</li>
+    </ul>
+    <p><strong>Przykład:</strong> ANNA = 1 + 5 + 5 + 1 = 12 → 3. Liczba imienia to 3: twórca i komunikator.</p>
+    <p>Znaczenie każdej liczby opisujemy szerzej w artykule <a href="/blog/liczba-drogi-zycia-znaczenie/">Liczba drogi życia: znaczenie liczb</a>.</p>`,
+    faq: [
+      ["Czy po zmianie nazwiska zmienia się liczba imienia?", "Tak. Numerolodzy uważają, że nowe nazwisko wnosi nową energię, ale liczba z imienia i nazwiska z urodzenia pozostaje Twoją podstawą. Możesz porównać oba wyniki."],
+      ["Jak liczyć polskie litery w numerologii?", "Jak ich podstawowe odpowiedniki: Ą = A, Ć = C, Ę = E, Ł = L, Ń = N, Ó = O, Ś = S, Ź i Ż = Z."],
+      ["Czym różni się liczba imienia od liczby drogi życia?", "Liczba drogi życia wynika z daty urodzenia i opisuje Twoją drogę. Liczba imienia wynika z liter imienia i nazwiska i opisuje Twoje talenty i sposób działania."],
+    ],
+    appName: "Kalkulator numerologii imienia",
+  },
+  {
     path: "/horoskop-chinski/",
     crumb: "Horoskop chiński",
     menu: ["Horoskop chiński", "Twój znak i rok Kozy 2027"],
