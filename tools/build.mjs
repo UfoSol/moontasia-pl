@@ -18,6 +18,7 @@ import { POSTS } from "../src/blog/posts.mjs";
 import { NEWSLETTER } from "../src/newsletter.mjs";
 import { ASTRO_PAGES } from "../src/astro/pages.mjs";
 import { IMAGE_ALT } from "../src/blog/images.mjs";
+import { SYMBOLS, CATEGORIES } from "../src/sennik/symbols.mjs";
 import { SIGNS, ASPECTS, ELEMENTS, QUALITIES, pairKey, pairSlug, aspectIndex } from "../src/astro/pairs.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -749,6 +750,80 @@ const PAIRS_GRID = `<h2>Zgodność wszystkich par znaków</h2>
       css: ["/assets/matryca.css"], scripts, ld: [bc.ld, faq.ld], body }));
     addToSitemap(url, "0.8");
   });
+}
+
+// ---------- sennik ----------
+{
+  const byName = Object.fromEntries(CARDS.map(c => [c.pl, c]));
+  const syms = [...SYMBOLS].sort((a, b) => a.n.localeCompare(b.n, "pl"));
+  for (const x of syms) {
+    const card = byName[x.c];
+    if (!card) throw new Error(`Sennik: nieznana karta „${x.c}” przy symbolu ${x.n}`);
+    const url = `/sennik/${x.s}/`, low = x.n.toLowerCase();
+    const bc = breadcrumbs([["Strona główna", "/"], ["Sennik", "/sennik/"], [x.n, url]]);
+    const related = syms.filter(o => o.k === x.k && o !== x).slice(0, 8);
+    const faq = faqBlock([
+      [`Co oznacza sen ${x.o}?`, x.d],
+      ...x.v.slice(0, 2).map(([sit, mean]) => [`Co oznacza ${sit} we śnie?`, `${cap(mean)}.`]),
+    ]);
+    const body = `<main class="page narrow">
+  ${bc.html}
+  <article class="card-page">
+    <div class="page-hero" style="margin-bottom:10px">
+      <h1>Sennik: ${low} – co oznacza sen ${x.o}?</h1>
+      <p class="hero-aka">${x.k} · sennik z tarotem</p>
+    </div>
+    <div class="prose">
+      <h2>Sen ${x.o} – znaczenie</h2>
+      <p>${x.d}</p>
+      <h2>Co oznacza…</h2>
+      <ul>${x.v.map(([sit, mean]) => `<li><strong>${cap(sit)}:</strong> ${mean}.</li>`).join("")}</ul>
+      <h2>Karta tarota dla tego snu</h2>
+      <div class="sn-card">
+        <a href="${card.url}">${imgTag(card, 120, 210, ' loading="lazy"')}</a>
+        <p>Energię snu ${x.o} najlepiej oddaje karta <a href="${card.url}"><strong>${card.pl}</strong></a>: ${MEANINGS[card.en].upright.keyword}. Jeśli sen nie daje Ci spokoju, zapytaj karty, co chce Ci powiedzieć: wylosuj <a href="/karta-dnia/">kartę dnia</a> albo zrób <a href="/rozklad-3-karty/">rozkład na 3 karty</a> z pytaniem „Czego uczy mnie ten sen?”.</p>
+      </div>
+      <div class="callout"><p>Sny są bardzo osobiste. Ten sam symbol może znaczyć coś innego dla każdego z nas, dlatego zawsze zwróć uwagę na emocje, które towarzyszyły Ci we śnie i po przebudzeniu.</p></div>
+      ${faq.html}
+      <h2>Inne sny: ${x.k.toLowerCase()}</h2>
+      <p class="pp-links">${related.map(o => `<a href="/sennik/${o.s}/">${o.n}</a>`).join(" · ")}</p>
+      <p><a href="/sennik/">← Sennik od A do Z</a></p>
+    </div>
+  </article>
+</main>`;
+    write(url.slice(1) + "index.html", page({ path: url, title: `Sennik: ${low} – co oznacza sen ${x.o}? | Moontasia`,
+      description: `Sennik: ${low}. ${x.d.split(". ")[0]}. Sprawdź znaczenie snu ${x.o} w różnych sytuacjach i kartę tarota, która mu odpowiada.`,
+      css: ["/assets/cards.css", "/assets/matryca.css"], ld: [bc.ld, faq.ld], body, ogType: "article" }));
+    addToSitemap(url, "0.6");
+  }
+  const bc = breadcrumbs([["Strona główna", "/"], ["Sennik", "/sennik/"]]);
+  const letters = [...new Set(syms.map(x => x.n[0].toUpperCase()))];
+  const body = `<main class="page">
+  ${bc.html}
+  <div class="page-hero">
+    <h1>Sennik – znaczenie snów od A do Z</h1>
+    <p class="hero-aka">sennik online · co oznacza sen · sennik z tarotem</p>
+    <p>Znaczenie ${syms.length} najczęstszych snów: od zębów i ciąży, przez węże i psy, po spadanie i latanie. Do każdego snu dobraliśmy kartę tarota, która oddaje jego energię.</p>
+  </div>
+  <div class="panel" style="max-width:640px;margin:0 auto 18px"><input type="search" id="sn-q" placeholder="Czego dotyczył Twój sen? np. zęby, pies, woda" style="width:100%" aria-label="Szukaj w senniku"></div>
+  <div class="sn-cats">${CATEGORIES.map(k => `<section class="sn-cat"><h2>${k}</h2><p>${syms.filter(x => x.k === k).map(x => `<a href="/sennik/${x.s}/" data-n="${x.n.toLowerCase()}">${x.n}</a>`).join("")}</p></section>`).join("")}</div>
+  <article class="prose">
+    <h2>Jak korzystać z sennika?</h2>
+    <p>Zapisz sen zaraz po przebudzeniu, zanim się rozmyje. Wybierz 1–2 najważniejsze symbole i sprawdź ich znaczenie. Potem zapytaj siebie, co czułaś/eś we śnie: lęk, radość, ulgę? Emocje są ważniejsze niż sam symbol.</p>
+    <p>Chcesz pogłębić odczyt? Każdy symbol ma przypisaną kartę tarota. Możesz też zadać pytanie o sen w <a href="/rozklad-3-karty/">rozkładzie na 3 karty</a>.</p>
+  </article>
+</main>
+<script>
+document.getElementById("sn-q").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".sn-cat a").forEach(a => { a.style.display = !q || a.dataset.n.includes(q) ? "" : "none"; });
+  document.querySelectorAll(".sn-cat").forEach(s => { s.style.display = [...s.querySelectorAll("a")].some(a => a.style.display !== "none") ? "" : "none"; });
+});
+</script>`;
+  write("sennik/index.html", page({ path: "/sennik/", title: "Sennik – znaczenie snów od A do Z, sennik online z tarotem | Moontasia",
+    description: `Sennik online: znaczenie ${syms.length} najczęstszych snów, m.in. zęby, ciąża, wąż, pies, spadanie, były partner, śmierć. Do każdego snu karta tarota i wyjaśnienie różnych wariantów.`,
+    css: ["/assets/matryca.css"], ld: [bc.ld], body }));
+  addToSitemap("/sennik/", "0.9");
 }
 
 // ---------- kalkulatory astrologii i numerologii ----------
