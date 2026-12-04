@@ -178,3 +178,15 @@ details.tech p{margin-top:6px}
 @media (prefers-reduced-motion:reduce){.y3-back,.y3-card.open .y3-face{animation:none}}
 .share-row{text-align:center;margin:16px 0 0}
 .share-btn::before{content:"⤴ "}
+
+/* ---------- strony par znaków ---------- */
+.pp-top{max-width:760px;margin:0 auto}
+.pp-bars{display:grid;gap:10px;margin:18px auto 4px;max-width:520px}
+.pp-bar{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;font-size:.92rem}
+.pp-bar i{display:block;height:10px;border-radius:10px;background:rgba(217,184,218,.15);position:relative;overflow:hidden}
+.pp-bar i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#7a3a7b,#c27bbd);border-radius:10px}
+.pp-bar b{font-weight:normal;color:var(--accent-soft);text-align:right}
+.pp-links{font-size:.92rem;line-height:1.9}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:14px;margin:12px 0}
+.pp-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.pp-grid b{font-weight:normal;font-family:'Palatino Linotype',Georgia,serif;font-size:1.05rem;color:var(--plum);margin-bottom:4px}

@@ -18,6 +18,7 @@ import { POSTS } from "../src/blog/posts.mjs";
 import { NEWSLETTER } from "../src/newsletter.mjs";
 import { ASTRO_PAGES } from "../src/astro/pages.mjs";
 import { IMAGE_ALT } from "../src/blog/images.mjs";
+import { SIGNS, ASPECTS, ELEMENTS, QUALITIES, pairKey, pairSlug, aspectIndex } from "../src/astro/pairs.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SITE = "https://moontasia.pl";
@@ -617,6 +618,76 @@ if (NL_ON) {
   addToSitemap("/polityka-prywatnosci/", "0.3");
 }
 
+// ---------- zgodność par znaków zodiaku (78 stron) ----------
+const PAIR_PAGES = [];
+{
+  const sym = i => SIGNS[i].sym + "\uFE0E";
+  for (let i = 0; i < 12; i++) for (let j = i; j < 12; j++) {
+    const A = SIGNS[i], B = SIGNS[j], same = i === j;
+    const asp = ASPECTS[aspectIndex(i, j)], E = ELEMENTS[pairKey(A.el, B.el)], Q = QUALITIES[pairKey(A.q, B.q)];
+    const slug = pairSlug(i, j), url = `/zgodnosc-znakow/${slug}/`;
+    const names = `${A.n} i ${B.n}`;
+    const total = Math.round((asp.s * 2 + E.f + E.w) / 4);
+    PAIR_PAGES.push({ i, j, url, names, total });
+    const bc = breadcrumbs([["Strona główna", "/"], ["Zgodność znaków", "/zgodnosc-znakow/"], [names, url]]);
+    const verdict = total >= 82 ? "bardzo dobrze" : total >= 70 ? "dobrze" : total >= 60 ? "całkiem dobrze, choć z wyzwaniami" : "nie najłatwiej, ale z potencjałem";
+    const faq = faqBlock([
+      [`Czy ${A.n} i ${B.n} pasują do siebie?`, `Według astrologii ${names} pasują do siebie ${verdict}: ogólna zgodność to ${total}%. ${asp.d.split(". ")[0]}.`],
+      [`Co jest najtrudniejsze w związku ${A.gen} i ${B.gen}?`, `Największe wyzwanie tej pary to ${E.chall}. ${E.tip}`],
+      [`Jak ${A.n} i ${B.n} dogadują się w przyjaźni i w pracy?`, `W przyjaźni: ${E.friend} W pracy: ${E.work}`],
+    ]);
+    const others = k => SIGNS.map((o, x) => x === k ? "" : `<a href="/zgodnosc-znakow/${pairSlug(k, x)}/">${SIGNS[k].n} i ${o.n}</a>`).filter(Boolean).join(" · ");
+    const bar = (label, v) => `<div class="pp-bar"><span>${label}</span><i style="--v:${v}%"></i><b>${v}%</b></div>`;
+    const body = `<main class="page narrow">
+  ${bc.html}
+  <div class="page-hero">
+    <h1>${names} – zgodność znaków zodiaku</h1>
+    <p class="hero-aka">${same ? `${A.n} z ${A.ins}` : `${B.n} i ${A.n}`} · ${asp.n} · ${A.el}${A.el !== B.el ? " i " + B.el : ""}</p>
+  </div>
+  <div class="panel pp-top">
+    <div class="compat-top">
+      <div class="compat-sign"><span>${sym(i)}</span>${A.n}<small>${A.dates}</small></div>
+      <div class="compat-score" style="--p:${total}"><b>${total}%</b><small>zgodności</small></div>
+      <div class="compat-sign"><span>${sym(j)}</span>${B.n}<small>${B.dates}</small></div>
+    </div>
+    <div class="pp-bars">${bar("Miłość", asp.s)}${bar("Przyjaźń", E.f)}${bar("Praca", E.w)}</div>
+  </div>
+  <article class="prose">
+    <h2>${names} w miłości</h2>
+    <p>${asp.d}</p>
+    <p>${E.love}</p>
+    <ul>
+      <li><strong>${A.n}</strong> ${A.love}.</li>
+      ${same ? "" : `<li><strong>${B.n}</strong> ${B.love}.</li>`}
+    </ul>
+    <h2>Jak się uzupełniacie?</h2>
+    <p>${Q}</p>
+    <p>${same ? `Oboje macie tę samą planetę władającą (${A.ruler}), więc macie podobne potrzeby i podobny sposób ich wyrażania.` : `Planety władające: ${A.n}: ${A.ruler}, ${B.n}: ${B.ruler}. ${A.el === B.el ? "Wspólny żywioł sprawia, że łatwo złapać wspólny rytm." : "Różne żywioły to różne potrzeby, ale też szansa, żeby się od siebie uczyć."}`}</p>
+    <h2>${names} w przyjaźni</h2>
+    <p>${E.friend}</p>
+    <h2>${names} w pracy</h2>
+    <p>${E.work}</p>
+    <h2>Największe wyzwanie i wskazówka</h2>
+    <p><strong>Wyzwanie:</strong> ${E.chall}. <strong>Wskazówka:</strong> ${E.tip}</p>
+    <div class="callout"><p>Zgodność znaków Słońca to tylko pierwszy krok. Porównajcie też <a href="/znak-ksiezyca/">znaki Księżyca</a> (emocje), <a href="/ascendent/">ascendenty</a> i <a href="/matryca-partnerska/">matrycę partnerską</a>, a o samą relację zapytajcie karty w <a href="/tarot-milosny/">tarocie miłosnym</a>.</p></div>
+    ${faq.html}
+    <h2>Inne pary znaków</h2>
+    <p class="pp-links">${others(i)}</p>
+    ${same ? "" : `<p class="pp-links">${others(j)}</p>`}
+    <p><a href="/zgodnosc-znakow/">← Kalkulator zgodności znaków zodiaku</a></p>
+  </article>
+</main>`;
+    write(url.slice(1) + "index.html", page({
+      path: url, title: `${names} – zgodność znaków zodiaku w miłości, przyjaźni i pracy | Moontasia`,
+      description: `${names}: zgodność ${total}%. Jak ${A.n} i ${B.n} dogadują się w miłości, przyjaźni i pracy, co ich łączy, co dzieli i jak dbać o ten związek.`,
+      css: ["/assets/matryca.css"], ld: [bc.ld, faq.ld], body, ogType: "article",
+    }));
+    addToSitemap(url, "0.6");
+  }
+}
+const PAIRS_GRID = `<h2>Zgodność wszystkich par znaków</h2>
+    <div class="pp-grid">${SIGNS.map((A, i) => `<div><b>${A.sym}\uFE0E ${A.n}</b>${SIGNS.map((B, j) => `<a href="/zgodnosc-znakow/${pairSlug(i, j)}/">z ${B.ins}</a>`).join("")}</div>`).join("")}</div>`;
+
 // ---------- kalkulatory astrologii i numerologii ----------
 {
   const MAJOR = CARDS.slice(0, 22).map(c => ({ pl: c.pl, url: c.url, img: webp(c.file, "m") }));
@@ -644,6 +715,7 @@ if (NL_ON) {
   <div class="disclaimer">${t.disclaimer || "Obliczenia wykonywane są w Twojej przeglądarce, a dane nie są nigdzie wysyłane. Astrologia i numerologia to narzędzia do refleksji i samopoznania, a nie nauka ani przepowiednia."}</div>
   <article class="prose">
     ${t.article}
+    ${t.path === "/zgodnosc-znakow/" ? PAIRS_GRID : ""}
     <h2>${t.tarot ? "Inne odczyty i kalkulatory" : "Inne kalkulatory"}</h2>
     <div class="tool-links">${others.map(([u, n, d]) => `<a href="${u}"><b>${n}</b><small>${d}</small></a>`).join("")}</div>
     ${faq.html}

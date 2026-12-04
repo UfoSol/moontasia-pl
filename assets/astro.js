@@ -308,6 +308,7 @@ const SIGN_LOVE = {
  "Wodnik":"jest przyjacielem i partnerem, oryginalnym i niezależnym, ale potrzebuje przestrzeni",
  "Ryby":"kocha marzycielsko, czule i z ogromną empatią, ale łatwo go zranić"
 };
+const PAIR_SLUGS = ["baran","byk","bliznieta","rak","lew","panna","waga","skorpion","strzelec","koziorozec","wodnik","ryby"];
 const ASPECTS = [
  {n:"ten sam znak",s:78,d:"Rozumiecie się bez słów, bo macie podobny temperament i potrzeby. Uważajcie tylko, by nie wzmacniać nawzajem swoich słabości."},
  {n:"znaki sąsiednie",s:58,d:"Różnicie się bardziej, niż się wydaje: każde z Was ma inny żywioł i inny rytm. To związek, który uczy, ale wymaga cierpliwości i ciekawości siebie nawzajem."},
@@ -330,8 +331,9 @@ document.getElementById("z-go")?.addEventListener("click",()=>{
   const ea=ASC_DESC[za].el, eb=ASC_DESC[zb].el;
   document.getElementById("z-res").innerHTML =
     `<div class="compat-top"><div class="compat-sign"><span>${ZODIAC_SYM[i]}︎</span>${za}<small>${ea}</small></div>
-      <div class="compat-score" style="--p:${A.s}"><b>${A.s}%</b><small>zgodności</small></div>
+      <div class="compat-score" style="--p:${A.s}"><b>${A.s}%</b><small>w miłości</small></div>
       <div class="compat-sign"><span>${ZODIAC_SYM[j]}︎</span>${zb}<small>${eb}</small></div></div>
+     <p style="text-align:center;margin:10px 0 0"><a class="go" style="display:inline-block;text-decoration:none" href="/zgodnosc-znakow/${PAIR_SLUGS[Math.min(i,j)]}-i-${PAIR_SLUGS[Math.max(i,j)]}/">Pełny opis tej pary: miłość, przyjaźń, praca →</a></p>
      <h2 class="sec">${za} i ${zb}: ${A.n}</h2>
      <p>${A.d}</p>
      <div class="asc-sections">
@@ -339,7 +341,7 @@ document.getElementById("z-go")?.addEventListener("click",()=>{
        <div><h4>${zb} w związku</h4><p>${zb} ${SIGN_LOVE[zb]}.</p></div>
      </div>
      <p style="color:var(--text-dim);font-size:.9rem">Zgodność znaków Słońca to tylko pierwszy krok. Pełniejszy obraz dają <a href="/znak-ksiezyca/">znak Księżyca</a> (emocje), <a href="/ascendent/">ascendent</a> i <a href="/matryca-partnerska/">matryca partnerska</a>. A jeśli chcesz zapytać karty o tę relację, zrób <a href="/tarot-milosny/">rozkład tarota miłosnego</a>.</p>`;
-  window.MT_SHARE={title:"Nasza zgodność",value:za+" i "+zb+": "+A.s+"%",sub:A.n,icon:ZODIAC_SYM[i]+"\uFE0E "+ZODIAC_SYM[j]+"\uFE0E",url:"moontasia.pl/zgodnosc-znakow"};
+  window.MT_SHARE={title:"Nasza zgodność",value:za+" i "+zb+": "+A.s+"% w miłości",sub:A.n,icon:ZODIAC_SYM[i]+"\uFE0E "+ZODIAC_SYM[j]+"\uFE0E",url:"moontasia.pl/zgodnosc-znakow"};
   document.getElementById("z-res").style.display="block";
   const zs=document.getElementById("z-share"); if(zs) zs.style.display="block";
   document.getElementById("z-res").scrollIntoView({behavior:"smooth"});
