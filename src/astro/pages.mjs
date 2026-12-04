@@ -9,6 +9,53 @@ const cityRow = id => `<div class="fld"><label for="${id}">Miejsce urodzenia</la
 
 export const ASTRO_PAGES = [
   {
+    path: "/horoskop-chinski/",
+    crumb: "Horoskop chiński",
+    menu: ["Horoskop chiński", "Twój znak i rok Kozy 2027"],
+    title: "Horoskop chiński 2027 – kalkulator znaku i rok Ognistej Kozy | Moontasia",
+    description: "Sprawdź swój znak w horoskopie chińskim: kalkulator z datą chińskiego Nowego Roku, żywioł, yin/yang, cechy znaku, zgodność i prognoza na 2027, rok Ognistej Kozy (od 6 lutego 2027).",
+    h1: "Horoskop chiński – jaki jestem znak?",
+    aka: "chiński zodiak · rok Ognistej Kozy 2027 · kalkulator znaku",
+    lead: "Wpisz datę urodzenia, a kalkulator pokaże Twój znak w horoskopie chińskim, żywioł i energię yin lub yang. Uwzględniamy datę chińskiego Nowego Roku, więc wynik jest poprawny także dla osób urodzonych w styczniu i lutym.",
+    form: `<div class="frm">
+        <div class="fld"><label for="ch-date">Data urodzenia</label><input type="date" id="ch-date"></div>
+        <button class="go" id="ch-go">Pokaż mój znak</button>
+      </div>
+      <div class="err" id="ch-err"></div>`,
+    result: `<div id="ch-result" style="display:none"><div class="ascres" id="ch-cards"></div><div class="panel" id="ch-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
+    article: `
+    <h2>Rok 2027: rok Ognistej Kozy</h2>
+    <p>Chiński Nowy Rok 2027 wypada <strong>6 lutego 2027</strong>. Rozpoczyna się wtedy rok <strong>Ognistej Kozy</strong> (Owcy), który potrwa do 25 stycznia 2028. Koza to znak łagodności, twórczości i troski, a żywioł Ognia dodaje mu energii i odwagi. Według tradycji to dobry rok na sztukę, relacje, rodzinę i odpoczynek po intensywnym roku Ognistego Konia 2026.</p>
+    <h2>Jak działa horoskop chiński?</h2>
+    <p>Chiński zodiak to cykl 12 lat. Każdy rok ma swoje zwierzę: Szczur, Bawół, Tygrys, Królik, Smok, Wąż, Koń, Koza, Małpa, Kogut, Pies i Świnia. Do tego dochodzi jeden z pięciu żywiołów (Metal, Woda, Drewno, Ogień, Ziemia), który zmienia się co dwa lata, i energia yin lub yang. Pełny cykl zwierząt i żywiołów trwa 60 lat.</p>
+    <p><strong>Ważne:</strong> chiński rok nie zaczyna się 1 stycznia, tylko w chiński Nowy Rok, między 21 stycznia a 20 lutego. Jeśli urodziłaś/eś się w styczniu lub na początku lutego, Twój znak może należeć do poprzedniego roku. Kalkulator sprawdza to automatycznie.</p>
+    <h2>Znaki chińskiego zodiaku i lata</h2>
+    <ul>
+      <li><strong>Szczur:</strong> 1960, 1972, 1984, 1996, 2008, 2020</li>
+      <li><strong>Bawół:</strong> 1961, 1973, 1985, 1997, 2009, 2021</li>
+      <li><strong>Tygrys:</strong> 1962, 1974, 1986, 1998, 2010, 2022</li>
+      <li><strong>Królik:</strong> 1963, 1975, 1987, 1999, 2011, 2023</li>
+      <li><strong>Smok:</strong> 1964, 1976, 1988, 2000, 2012, 2024</li>
+      <li><strong>Wąż:</strong> 1965, 1977, 1989, 2001, 2013, 2025</li>
+      <li><strong>Koń:</strong> 1966, 1978, 1990, 2002, 2014, 2026</li>
+      <li><strong>Koza:</strong> 1967, 1979, 1991, 2003, 2015, 2027</li>
+      <li><strong>Małpa:</strong> 1968, 1980, 1992, 2004, 2016</li>
+      <li><strong>Kogut:</strong> 1969, 1981, 1993, 2005, 2017</li>
+      <li><strong>Pies:</strong> 1970, 1982, 1994, 2006, 2018</li>
+      <li><strong>Świnia:</strong> 1971, 1983, 1995, 2007, 2019</li>
+    </ul>
+    <p>Lata podane są w uproszczeniu: dla urodzin w styczniu i lutym sprawdź wynik w kalkulatorze.</p>
+    <h2>Zgodność znaków chińskiego zodiaku</h2>
+    <p>Najlepiej dogadują się znaki z tej samej „trójki”: <strong>Szczur, Smok, Małpa</strong> · <strong>Bawół, Wąż, Kogut</strong> · <strong>Tygrys, Koń, Pies</strong> · <strong>Królik, Koza, Świnia</strong>. Najtrudniej mają znaki przeciwne, np. Szczur i Koń albo Bawół i Koza. Sprawdź też <a href="/zgodnosc-znakow/">zgodność znaków zodiaku</a> w astrologii zachodniej.</p>`,
+    faq: [
+      ["Kiedy zaczyna się rok 2027 w horoskopie chińskim?", "6 lutego 2027 roku. Wtedy zaczyna się rok Ognistej Kozy, który trwa do 25 stycznia 2028."],
+      ["Jaki jestem znak, jeśli urodziłam się w styczniu?", "To zależy od daty chińskiego Nowego Roku w roku Twoich urodzin. Jeśli urodziłaś się przed nią, masz znak poprzedniego roku. Kalkulator na tej stronie sprawdza to automatycznie."],
+      ["Czym różni się Koza od Owcy?", "To ten sam znak. Chińskie słowo oznacza i kozę, i owcę, dlatego w Polsce spotyka się obie nazwy."],
+      ["Jaki żywioł ma rok 2027?", "Ogień. Rok 2027 to rok Ognistej Kozy, z energią yin."],
+    ],
+    appName: "Kalkulator horoskopu chińskiego",
+  },
+  {
     path: "/ogon-karmiczny/",
     crumb: "Ogon karmiczny",
     menu: ["Ogon karmiczny", "kalkulator lekcji karmicznych"],
@@ -22,7 +69,7 @@ export const ASTRO_PAGES = [
         <button class="go" id="k-go">Oblicz ogon karmiczny</button>
       </div>
       <div class="err" id="k-err"></div>`,
-    result: `<div id="k-result" style="display:none"><div class="ascres" id="k-cards"></div><div class="panel" id="k-desc" style="margin-top:14px"></div></div>`,
+    result: `<div id="k-result" style="display:none"><div class="ascres" id="k-cards"></div><div class="panel" id="k-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
     article: `
     <h2>Czym jest ogon karmiczny?</h2>
     <p>Ogon karmiczny to trzy punkty u dołu <a href="/matryca/">matrycy przeznaczenia</a> (macierzy przeznaczenia). Każdy z nich to jedna z 22 energii, czyli Wielkich Arkanów tarota. Razem opisują wzorce, które przynosisz z przeszłości i z rodu, oraz lekcję, która powtarza się w Twoim życiu, dopóki jej nie przepracujesz.</p>
@@ -107,7 +154,7 @@ export const ASTRO_PAGES = [
       </div>
       <p class="hint" style="text-align:center">Księżyc zmienia znak co około 2,5 dnia, więc często wystarczy sama data. Kalkulator powie Ci, jeśli tego dnia nastąpiła zmiana znaku.</p>
       <div class="err" id="m-err"></div>`,
-    result: `<div id="m-result" style="display:none"><div class="ascres" id="m-cards"></div><div class="panel" id="m-desc" style="margin-top:14px"></div></div>`,
+    result: `<div id="m-result" style="display:none"><div class="ascres" id="m-cards"></div><div class="panel" id="m-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
     article: `
     <h2>Co oznacza znak Księżyca?</h2>
     <p>Księżyc w astrologii to świat emocji, intuicji, nawyków i potrzeb. Opisuje, jak reagujesz, gdy nikt nie patrzy, co daje Ci poczucie bezpieczeństwa i jak przeżywasz bliskość. Słońce to Twoje „chcę”, a Księżyc to Twoje „potrzebuję”.</p>
@@ -150,7 +197,7 @@ export const ASTRO_PAGES = [
       </div>
       <p class="hint" style="text-align:center"><b>Karta roku</b> to karta tarota, która opisuje energię danego roku w Twoim życiu. W polu „Na który rok?” jest już wpisany bieżący rok. Możesz go zostawić albo wpisać inny, np. przyszły.</p>
       <div class="err" id="b-err"></div>`,
-    result: `<div id="b-result" style="display:none"><div class="panel"><div class="bc-cards" id="b-cards"></div><div id="b-desc"></div></div></div>`,
+    result: `<div id="b-result" style="display:none"><div class="panel"><div class="bc-cards" id="b-cards"></div><div id="b-desc"></div></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
     article: `
     <h2>Jak oblicza się kartę urodzenia?</h2>
     <p>Najpopularniejszą metodę opisała amerykańska tarocistka Mary K. Greer. Dodajesz dzień, miesiąc i rok urodzenia, a potem sumujesz cyfry wyniku, aż otrzymasz liczbę od 1 do 21, czyli numer jednej z kart Wielkich Arkanów.</p>
@@ -190,7 +237,7 @@ export const ASTRO_PAGES = [
       </div>
       <p class="hint" style="text-align:center"><b>Rok osobisty</b> to w numerologii liczba od 1 do 9, która opisuje, jaki to będzie dla Ciebie rok, np. czas nowych początków, miłości albo domykania spraw.<br>W polu „Na który rok?” jest już wpisany bieżący rok. Możesz go zostawić albo wpisać inny, np. przyszły, żeby sprawdzić, co Cię czeka.</p>
       <div class="err" id="l-err"></div>`,
-    result: `<div id="l-result" style="display:none"><div class="ascres" id="l-cards"></div><div class="panel" id="l-desc" style="margin-top:14px"></div></div>`,
+    result: `<div id="l-result" style="display:none"><div class="ascres" id="l-cards"></div><div class="panel" id="l-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>`,
     article: `
     <h2>Jak obliczyć liczbę drogi życia?</h2>
     <p>Każdą część daty urodzenia redukujesz osobno do jednej cyfry (albo liczby mistrzowskiej 11, 22, 33), a potem dodajesz wyniki i redukujesz jeszcze raz.</p>
@@ -224,7 +271,7 @@ export const ASTRO_PAGES = [
         <button class="go" id="z-go">Sprawdź zgodność</button>
       </div>
       <p class="hint" style="text-align:center">Nie znasz znaku? Twój znak zodiaku to znak Słońca, który zależy od daty urodzenia. Znajdziesz go w <a href="/ascendent/">kalkulatorze ascendentu</a>.</p>`,
-    result: `<div class="panel" id="z-res"></div>`,
+    result: `<div class="panel" id="z-res"></div><p class="share-row" id="z-share" style="display:none"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p>`,
     article: `
     <h2>Jak liczymy zgodność znaków?</h2>
     <p>Kalkulator patrzy na <strong>aspekt</strong>, czyli odległość między znakami na kole zodiaku, oraz na ich <strong>żywioły</strong>:</p>

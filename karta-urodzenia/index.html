@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/logo/favicon.png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=3ed5337a">
-<link rel="stylesheet" href="/assets/matryca.css?v=ed4b70df">
+<link rel="stylesheet" href="/assets/matryca.css?v=05c6ca17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator karty urodzenia tarot","url":"https://moontasia.pl/karta-urodzenia/","applicationCategory":"LifestyleApplication","operatingSystem":"Wszystkie","inLanguage":"pl-PL","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://moontasia.pl/"},{"@type":"ListItem","position":2,"name":"Karta urodzenia","item":"https://moontasia.pl/karta-urodzenia/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jak obliczyć kartę urodzenia w tarocie?","acceptedAnswer":{"@type":"Answer","text":"Dodaj dzień, miesiąc i rok urodzenia (np. 15 + 7 + 1990 = 2012), a potem sumuj cyfry, aż otrzymasz liczbę od 1 do 21. To numer Twojej karty z Wielkich Arkanów. Jeśli liczba jest dwucyfrowa, zsumuj jej cyfry jeszcze raz, by poznać kartę duszy."}},{"@type":"Question","name":"Czy karta urodzenia zmienia się w ciągu życia?","acceptedAnswer":{"@type":"Answer","text":"Nie. Karty urodzenia są stałe, bo wynikają z daty urodzenia. Co roku zmienia się natomiast karta roku."}},{"@type":"Question","name":"Dlaczego niektórzy mają trzy karty urodzenia?","acceptedAnswer":{"@type":"Answer","text":"Tylko suma 19 daje trzy karty: Słońce (19), Koło Fortuny (10) i Maga (1). To rzadka i bardzo dynamiczna kombinacja."}},{"@type":"Question","name":"Czym karta urodzenia różni się od matrycy przeznaczenia?","acceptedAnswer":{"@type":"Answer","text":"Obie metody korzystają z Wielkich Arkanów i daty urodzenia. Karta urodzenia daje 1–3 główne karty, a matryca przeznaczenia rozkłada datę na kilkadziesiąt punktów opisujących różne obszary życia."}}]}</script>
@@ -61,6 +61,7 @@
             <a href="/ascendent/">Kalkulator ascendentu<small>znak wschodzący, Słońce i MC</small></a>
             <a href="/znak-ksiezyca/">Znak Księżyca<small>Twoje emocje i potrzeby</small></a>
             <a href="/zgodnosc-znakow/">Zgodność znaków zodiaku<small>czy pasujecie do siebie?</small></a>
+            <a href="/horoskop-chinski/">Horoskop chiński<small>Twój znak i rok Kozy 2027</small></a>
           </div>
         </li>
         <li><a href="/blog/">Blog</a></li>
@@ -85,7 +86,7 @@
       <p class="hint" style="text-align:center"><b>Karta roku</b> to karta tarota, która opisuje energię danego roku w Twoim życiu. W polu „Na który rok?” jest już wpisany bieżący rok. Możesz go zostawić albo wpisać inny, np. przyszły.</p>
       <div class="err" id="b-err"></div>
   </div>
-  <div id="b-result" style="display:none"><div class="panel"><div class="bc-cards" id="b-cards"></div><div id="b-desc"></div></div></div>
+  <div id="b-result" style="display:none"><div class="panel"><div class="bc-cards" id="b-cards"></div><div id="b-desc"></div></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>
   <div class="disclaimer">Obliczenia wykonywane są w Twojej przeglądarce, a dane nie są nigdzie wysyłane. Astrologia i numerologia to narzędzia do refleksji i samopoznania, a nie nauka ani przepowiednia.</div>
   <article class="prose">
     
@@ -103,7 +104,7 @@
     <p>Chcesz poznać więcej energii z daty urodzenia? Oblicz <a href="/matryca/">matrycę przeznaczenia</a>, w której każdy punkt to także jeden z Wielkich Arkanów.</p>
     <p>Opisy wszystkich 21 kart urodzenia znajdziesz w artykule <a href="/blog/karta-urodzenia-tarot/">Karta urodzenia w tarocie: znaczenie kart od 1 do 21</a>.</p>
     <h2>Inne kalkulatory</h2>
-    <div class="tool-links"><a href="/matryca/"><b>Matryca przeznaczenia</b><small>22 energie z daty urodzenia</small></a><a href="/matryca-partnerska/"><b>Matryca partnerska</b><small>energia Waszej relacji</small></a><a href="/ascendent/"><b>Kalkulator ascendentu</b><small>znak wschodzący, Słońce i MC</small></a><a href="/ogon-karmiczny/"><b>Ogon karmiczny</b><small>kalkulator lekcji karmicznych</small></a><a href="/tarot-tak-nie-3-karty/"><b>Tarot tak/nie z 3 kart</b><small>pewniejsza odpowiedź z trzech kart</small></a><a href="/znak-ksiezyca/"><b>Znak Księżyca</b><small>Twoje emocje i potrzeby</small></a><a href="/liczba-drogi-zycia/"><b>Liczba drogi życia</b><small>numerologia i rok osobisty</small></a><a href="/zgodnosc-znakow/"><b>Zgodność znaków zodiaku</b><small>czy pasujecie do siebie?</small></a></div>
+    <div class="tool-links"><a href="/matryca/"><b>Matryca przeznaczenia</b><small>22 energie z daty urodzenia</small></a><a href="/matryca-partnerska/"><b>Matryca partnerska</b><small>energia Waszej relacji</small></a><a href="/ascendent/"><b>Kalkulator ascendentu</b><small>znak wschodzący, Słońce i MC</small></a><a href="/horoskop-chinski/"><b>Horoskop chiński</b><small>Twój znak i rok Kozy 2027</small></a><a href="/ogon-karmiczny/"><b>Ogon karmiczny</b><small>kalkulator lekcji karmicznych</small></a><a href="/tarot-tak-nie-3-karty/"><b>Tarot tak/nie z 3 kart</b><small>pewniejsza odpowiedź z trzech kart</small></a><a href="/znak-ksiezyca/"><b>Znak Księżyca</b><small>Twoje emocje i potrzeby</small></a><a href="/liczba-drogi-zycia/"><b>Liczba drogi życia</b><small>numerologia i rok osobisty</small></a><a href="/zgodnosc-znakow/"><b>Zgodność znaków zodiaku</b><small>czy pasujecie do siebie?</small></a></div>
     <h2>Najczęstsze pytania</h2>
       <div class="faq">
         <details><summary>Jak obliczyć kartę urodzenia w tarocie?</summary><p>Dodaj dzień, miesiąc i rok urodzenia (np. 15 + 7 + 1990 = 2012), a potem sumuj cyfry, aż otrzymasz liczbę od 1 do 21. To numer Twojej karty z Wielkich Arkanów. Jeśli liczba jest dwucyfrowa, zsumuj jej cyfry jeszcze raz, by poznać kartę duszy.</p></details>
@@ -175,6 +176,7 @@
         <li><a href="/karta-urodzenia/">Karta urodzenia</a></li>
         <li><a href="/liczba-drogi-zycia/">Liczba drogi życia</a></li>
         <li><a href="/zgodnosc-znakow/">Zgodność znaków</a></li>
+        <li><a href="/horoskop-chinski/">Horoskop chiński</a></li>
       </ul>
     </div>
     <div>
@@ -193,7 +195,8 @@
 <script src="/assets/nav.js?v=f6e85c17" defer></script>
 <script src="/assets/consent.js?v=dc26411b" defer></script>
 <!--/FOOTER-->
-<script src="/assets/matryca.js?v=279bf33a"></script>
-<script src="/assets/astro.js?v=c9a28347"></script>
+<script src="/assets/matryca.js?v=2aeea7ad"></script>
+<script src="/assets/astro.js?v=1d8c6fff"></script>
+<script src="/assets/share.js?v=b0850d9c"></script>
 </body>
 </html>

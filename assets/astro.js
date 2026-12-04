@@ -119,6 +119,7 @@ document.getElementById("m-go")?.addEventListener("click",()=>{
        ? `Słońce i Księżyc w tym samym znaku: to, czego chcesz, i to, czego potrzebujesz emocjonalnie, mówi jednym głosem. Cechy znaku ${zS.name} są u Ciebie bardzo wyraźne.`
        : `Słońce mówi, kim chcesz być: <b>${SUN_DESC[zS.name].core}</b>. Księżyc pokazuje, czego potrzebujesz, żeby czuć się dobrze: <b>${D.need}</b>. Gdy dbasz o obie te strony, czujesz się spójnie.`}</p>
      <p>Dodaj do tego <a href="/ascendent/">ascendent</a>, a poznasz swoją „wielką trójkę”: Słońce, Księżyc i znak wschodzący.</p>`;
+  window.MT_SHARE={title:"Mój Księżyc",value:"Księżyc "+IN_SIGN[zM.name],sub:"Słońce "+IN_SIGN[zS.name]+" · "+phName,icon:"☽",url:"moontasia.pl/znak-ksiezyca"};
   document.getElementById("m-result").style.display="block";
   document.getElementById("m-result").scrollIntoView({behavior:"smooth"});
 });
@@ -222,6 +223,7 @@ document.getElementById("b-go")?.addEventListener("click",()=>{
      <div class="bc-row">${cardTile(yc,"karta roku "+year)}
        <div class="infocard bc-info"><p class="calc-line">${dt.d} + ${dt.m} + ${year} = ${ysum}${reduceSteps(ysum,21)}</p><p><b>${majorCard(yc).pl}</b>: ${YEAR_DESC[yc]}</p>
        <p style="color:var(--text-dim);font-size:.9rem">Karta roku obowiązuje od Twoich urodzin w ${year} r. do kolejnych urodzin.</p></div></div>`;
+  window.MT_SHARE={title:"Moja karta roku "+year,value:majorCard(yc).pl,sub:"Karta urodzenia: "+names.join(", "),img:majorCard(yc).img,url:"moontasia.pl/karta-urodzenia"};
   document.getElementById("b-result").style.display="block";
   document.getElementById("b-result").scrollIntoView({behavior:"smooth"});
 });
@@ -286,6 +288,7 @@ document.getElementById("l-go")?.addEventListener("click",()=>{
      <h2 class="sec">Twój rok osobisty ${year}</h2>
      <p>${PY_DESC[py]}</p>
      <p>Chcesz zobaczyć więcej energii ze swojej daty urodzenia? Oblicz <a href="/matryca/">matrycę przeznaczenia</a> albo sprawdź swoją <a href="/karta-urodzenia/">kartę urodzenia w tarocie</a>.</p>`;
+  window.MT_SHARE={title:"Moja liczba drogi życia",value:lp+" · "+L.t,sub:"Rok osobisty "+year+": "+py,icon:String(lp),url:"moontasia.pl/liczba-drogi-zycia"};
   document.getElementById("l-result").style.display="block";
   document.getElementById("l-result").scrollIntoView({behavior:"smooth"});
 });
@@ -336,7 +339,9 @@ document.getElementById("z-go")?.addEventListener("click",()=>{
        <div><h4>${zb} w związku</h4><p>${zb} ${SIGN_LOVE[zb]}.</p></div>
      </div>
      <p style="color:var(--text-dim);font-size:.9rem">Zgodność znaków Słońca to tylko pierwszy krok. Pełniejszy obraz dają <a href="/znak-ksiezyca/">znak Księżyca</a> (emocje), <a href="/ascendent/">ascendent</a> i <a href="/matryca-partnerska/">matryca partnerska</a>. A jeśli chcesz zapytać karty o tę relację, zrób <a href="/tarot-milosny/">rozkład tarota miłosnego</a>.</p>`;
+  window.MT_SHARE={title:"Nasza zgodność",value:za+" i "+zb+": "+A.s+"%",sub:A.n,icon:ZODIAC_SYM[i]+"\uFE0E "+ZODIAC_SYM[j]+"\uFE0E",url:"moontasia.pl/zgodnosc-znakow"};
   document.getElementById("z-res").style.display="block";
+  const zs=document.getElementById("z-share"); if(zs) zs.style.display="block";
   document.getElementById("z-res").scrollIntoView({behavior:"smooth"});
 });
 
@@ -360,6 +365,63 @@ document.getElementById("k-go")?.addEventListener("click",()=>{
        <div class="asc-sections"><div><h4>W minusie (to, co się powtarza)</h4><p>${ARKANA[v].minus}</p></div>
        <div><h4>W plusie (kierunek przemiany)</h4><p>${ARKANA[v].plus}</p></div></div></div>`).join("")}
      <p style="margin-top:14px">Ogon karmiczny to tylko część matrycy. Zobacz pełną <a href="/matryca/">matrycę przeznaczenia</a> z talentami, linią miłości i pieniędzy, a więcej o czytaniu ogona przeczytasz w artykule <a href="/blog/ogon-karmiczny/">Ogon karmiczny: jak go obliczyć i odczytać</a>.</p>`;
+  window.MT_SHARE={title:"Mój ogon karmiczny",value:tail.join(" – "),sub:tail.map(v=>ARKANA[v].name).join(" · "),icon:"∞",url:"moontasia.pl/ogon-karmiczny"};
   document.getElementById("k-result").style.display="block";
   document.getElementById("k-result").scrollIntoView({behavior:"smooth"});
+});
+
+// ================= HOROSKOP CHIŃSKI =================
+// Daty chińskiego Nowego Roku (miesiąc-dzień), policzone astronomicznie i sprawdzone z kalendarzem.
+const CNY = {1920:"2-20",1921:"2-8",1922:"1-28",1923:"2-16",1924:"2-5",1925:"1-24",1926:"2-13",1927:"2-2",1928:"1-23",1929:"2-10",1930:"1-30",1931:"2-17",1932:"2-6",1933:"1-26",1934:"2-14",1935:"2-4",1936:"1-24",1937:"2-11",1938:"1-31",1939:"2-19",1940:"2-8",1941:"1-27",1942:"2-15",1943:"2-5",1944:"1-25",1945:"2-13",1946:"2-2",1947:"1-22",1948:"2-10",1949:"1-29",1950:"2-17",1951:"2-6",1952:"1-27",1953:"2-14",1954:"2-3",1955:"1-24",1956:"2-12",1957:"1-31",1958:"2-18",1959:"2-8",1960:"1-28",1961:"2-15",1962:"2-5",1963:"1-25",1964:"2-13",1965:"2-2",1966:"1-21",1967:"2-9",1968:"1-30",1969:"2-17",1970:"2-6",1971:"1-27",1972:"2-15",1973:"2-3",1974:"1-23",1975:"2-11",1976:"1-31",1977:"2-18",1978:"2-7",1979:"1-28",1980:"2-16",1981:"2-5",1982:"1-25",1983:"2-13",1984:"2-2",1985:"2-20",1986:"2-9",1987:"1-29",1988:"2-17",1989:"2-6",1990:"1-27",1991:"2-15",1992:"2-4",1993:"1-23",1994:"2-10",1995:"1-31",1996:"2-19",1997:"2-7",1998:"1-28",1999:"2-16",2000:"2-5",2001:"1-24",2002:"2-12",2003:"2-1",2004:"1-22",2005:"2-9",2006:"1-29",2007:"2-18",2008:"2-7",2009:"1-26",2010:"2-14",2011:"2-3",2012:"1-23",2013:"2-10",2014:"1-31",2015:"2-19",2016:"2-8",2017:"1-28",2018:"2-16",2019:"2-5",2020:"1-25",2021:"2-12",2022:"2-1",2023:"1-22",2024:"2-10",2025:"1-29",2026:"2-17",2027:"2-6",2028:"1-26",2029:"2-13",2030:"2-3",2031:"1-23",2032:"2-11",2033:"1-31",2034:"2-19",2035:"2-8",2036:"1-28",2037:"2-15",2038:"2-4",2039:"1-24",2040:"2-12",2041:"2-1",2042:"1-22",2043:"2-10",2044:"1-30",2045:"2-17"};
+const CH_ANIMALS = ["Szczur","Bawół","Tygrys","Królik","Smok","Wąż","Koń","Koza","Małpa","Kogut","Pies","Świnia"];
+const CH_ICON = ["🐀","🐂","🐅","🐇","🐉","🐍","🐎","🐐","🐒","🐓","🐕","🐖"];
+const CH_ELEM = ["Metal","Metal","Woda","Woda","Drewno","Drewno","Ogień","Ogień","Ziemia","Ziemia"];
+const CH_ELEM_DESC = {
+ "Metal":"wytrwałość, zasady i siła woli. Metal dodaje determinacji i poczucia sprawiedliwości.",
+ "Woda":"intuicja, elastyczność i mądrość. Woda dodaje wrażliwości i umiejętności dopasowania się do sytuacji.",
+ "Drewno":"rozwój, życzliwość i kreatywność. Drewno dodaje hojności i chęci tworzenia czegoś nowego.",
+ "Ogień":"pasja, odwaga i energia. Ogień dodaje charyzmy, ale też niecierpliwości.",
+ "Ziemia":"stabilność, praktyczność i odpowiedzialność. Ziemia dodaje spokoju i rozsądku."
+};
+const CH_DESC = {
+ "Szczur":{d:"Bystry, zaradny i towarzyski. Szybko dostrzega okazje i potrafi wyjść z każdej sytuacji. Ceni bezpieczeństwo finansowe i bliskich.",plus:"spryt, intuicja, umiejętność oszczędzania, urok",minus:"nerwowość, krytycyzm, skłonność do kombinowania",y2027:"Rok Kozy to dla Szczura czas porządkowania finansów i budowania relacji. Mniej spektakularnych zmian, więcej spokojnej pracy, która zaprocentuje."},
+ "Bawół":{d:"Pracowity, cierpliwy i godny zaufania. Działa metodycznie i doprowadza sprawy do końca. Nie lubi pośpiechu i niespodzianek.",plus:"wytrwałość, lojalność, odpowiedzialność, spokój",minus:"upór, zamknięcie na zmiany, trudność w okazywaniu uczuć",y2027:"Bawół i Koza to znaki przeciwne, więc 2027 może przynieść napięcia i zmiany planów. Postaw na elastyczność i zdrowie, a nie na walkę z przeciwnościami."},
+ "Tygrys":{d:"Odważny, energiczny i niezależny. Urodzony przywódca, który kocha wyzwania i nie boi się ryzyka. Ma silne poczucie sprawiedliwości.",plus:"odwaga, charyzma, hojność, entuzjazm",minus:"impulsywność, buntowniczość, niecierpliwość",y2027:"Dla Tygrysa 2027 to rok twórczych pomysłów i nowych znajomości. Dobry czas na rozwój, o ile nie będzie działać pod wpływem chwili."},
+ "Królik":{d:"Łagodny, elegancki i dyplomatyczny. Ceni spokój, piękno i harmonię. Ma dobry gust i wyczucie ludzi.",plus:"takt, wrażliwość, ostrożność, życzliwość",minus:"unikanie konfliktów, niezdecydowanie, nadwrażliwość",y2027:"Królik i Koza tworzą zgodną parę, więc 2027 zapowiada się przyjaźnie: dobre relacje, wsparcie bliskich i spokojny rozwój zawodowy."},
+ "Smok":{d:"Charyzmatyczny, ambitny i pełen energii. Przyciąga uwagę i inspiruje innych. Myśli z rozmachem i dąży do wielkich celów.",plus:"pewność siebie, pasja, odwaga, wizja",minus:"duma, porywczość, wysokie wymagania wobec innych",y2027:"Smok w roku Kozy powinien zwolnić i postawić na współpracę. To rok, w którym więcej da dyplomacja niż siła."},
+ "Wąż":{d:"Mądry, intuicyjny i tajemniczy. Głęboko analizuje, zanim zacznie działać. Ma wyczucie stylu i świetny instynkt.",plus:"intuicja, mądrość, elegancja, opanowanie",minus:"podejrzliwość, zazdrość, skrytość",y2027:"Dla Węża 2027 to rok nauki i spokojnego budowania pozycji. Warto zaufać intuicji w sprawach finansowych."},
+ "Koń":{d:"Wolny duch: energiczny, towarzyski i pełen entuzjazmu. Kocha ruch, podróże i niezależność. Szybko działa i szybko się zapala.",plus:"optymizm, energia, otwartość, niezależność",minus:"niecierpliwość, zmienność, trudność z dokończeniem spraw",y2027:"Koń i Koza to bardzo zgodne znaki. Po intensywnym roku Konia 2026 nadchodzi czas na odpoczynek, miłość i zbieranie owoców."},
+ "Koza":{d:"Łagodna, twórcza i wrażliwa. Ma artystyczną duszę i potrzebuje harmonii. Jest empatyczna i troskliwa wobec bliskich.",plus:"kreatywność, empatia, łagodność, wyczucie piękna",minus:"zamartwianie się, niezdecydowanie, potrzeba ciągłego wsparcia",y2027:"2027 to rok Kozy, czyli Twój rok urodzenia w cyklu. Według tradycji warto wtedy działać ostrożniej, dbać o zdrowie i nie podejmować pochopnych decyzji."},
+ "Małpa":{d:"Inteligentna, dowcipna i pomysłowa. Szybko się uczy i świetnie rozwiązuje problemy. Uwielbia nowości i dobrą zabawę.",plus:"spryt, poczucie humoru, elastyczność, ciekawość świata",minus:"niecierpliwość, skłonność do manipulacji, rozproszenie",y2027:"Dla Małpy 2027 to dobry czas na nowe projekty i naukę. Pomysły będą się sypać, ważne, żeby wybrać jeden i go dokończyć."},
+ "Kogut":{d:"Pracowity, szczery i dokładny. Lubi porządek, jest świetnie zorganizowany i dba o wygląd. Mówi prosto z mostu.",plus:"rzetelność, odwaga, szczerość, organizacja",minus:"krytycyzm, perfekcjonizm, chęć bycia w centrum uwagi",y2027:"Kogut w roku Kozy może liczyć na stabilny rok w pracy. W relacjach przyda się więcej łagodności i mniej krytyki."},
+ "Pies":{d:"Lojalny, uczciwy i opiekuńczy. Ma silne poczucie sprawiedliwości i zawsze staje w obronie bliskich. Jest godnym zaufania przyjacielem.",plus:"lojalność, uczciwość, odpowiedzialność, empatia",minus:"zamartwianie się, pesymizm, nieufność wobec obcych",y2027:"Dla Psa 2027 to rok umiarkowany: dobry na porządkowanie spraw domowych i finansowych. Unikaj brania na siebie cudzych problemów."},
+ "Świnia":{d:"Hojna, ciepła i szczera. Kocha życie, dobre jedzenie i towarzystwo. Ma wielkie serce i łatwo wybacza.",plus:"życzliwość, optymizm, hojność, cierpliwość",minus:"naiwność, skłonność do przesady, łatwowierność",y2027:"Świnia i Koza to zgodne znaki, więc 2027 zapowiada się pomyślnie: dobre relacje, szczęście w miłości i spokojniejsze finanse."}
+};
+const CH_TRINE = [[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
+function chineseYear(y,m,d){
+  const [cm,cd]=(CNY[y]||"2-4").split("-").map(Number);
+  return (m<cm||(m===cm&&d<cd)) ? y-1 : y;
+}
+(function initChinese(){
+  const el=document.getElementById("ch-date"); if(el) el.value="1990-07-15";
+})();
+document.getElementById("ch-go")?.addEventListener("click",()=>{
+  const err=document.getElementById("ch-err"); err.textContent="";
+  const dt=parseDate("ch-date");
+  if(!dt||dt.y<1921||dt.y>2045){ err.textContent="Podaj datę urodzenia z lat 1921–2045."; return; }
+  const cy=chineseYear(dt.y,dt.m,dt.d), ai=((cy-4)%12+12)%12, an=CH_ANIMALS[ai], el=CH_ELEM[((cy%10)+10)%10], yy=cy%2===0?"Yang":"Yin", D=CH_DESC[an];
+  const best=CH_TRINE.find(t=>t.includes(ai)).filter(i=>i!==ai).map(i=>CH_ANIMALS[i]), clash=CH_ANIMALS[(ai+6)%12];
+  const note = cy!==dt.y ? `<div class="warn">Urodziłaś/eś się przed chińskim Nowym Rokiem ${dt.y} (${CNY[dt.y].split("-").reverse().join(".")}), więc Twój znak to znak roku ${cy}.</div>` : "";
+  document.getElementById("ch-cards").innerHTML =
+    `<div class="infocard sun-card"><span class="sun-badge">Twój chiński znak</span><h3>Zwierzę</h3><div class="zodiac-big" style="font-size:3rem">${CH_ICON[ai]}</div><div class="big">${an}</div><p class="kw">rok ${cy}</p></div>
+     <div class="infocard"><h3>Żywioł</h3><div class="big">${el}</div><p class="meaning">${CH_ELEM_DESC[el]}</p></div>
+     <div class="infocard"><h3>Energia</h3><div class="big">${yy}</div><p class="meaning">${yy==="Yang"?"Aktywna, skierowana na zewnątrz: działanie, inicjatywa.":"Spokojna, skierowana do wewnątrz: refleksja, intuicja."}</p></div>`;
+  document.getElementById("ch-desc").innerHTML =
+    `${note}<h2 class="sec" style="margin-top:0">${an} (${el}) w horoskopie chińskim</h2><p>${D.d}</p>
+     <div class="asc-sections"><div><h4>Mocne strony</h4><p>${D.plus}</p></div><div><h4>Wyzwania</h4><p>${D.minus}</p></div>
+     <div><h4>Najlepiej dogadujesz się z</h4><p>${best.join(" i ")}</p></div><div><h4>Trudniejsza relacja</h4><p>${clash} (znak przeciwny)</p></div></div>
+     <h2 class="sec">${an} w 2027 roku (rok Ognistej Kozy)</h2><p>${D.y2027}</p>`;
+  window.MT_SHARE={title:"Mój chiński znak",value:an,sub:`${el} · ${yy} · rok ${cy}`,icon:CH_ICON[ai],url:"moontasia.pl/horoskop-chinski"};
+  document.getElementById("ch-result").style.display="block";
+  document.getElementById("ch-result").scrollIntoView({behavior:"smooth"});
 });

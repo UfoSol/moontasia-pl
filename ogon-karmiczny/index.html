@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/logo/favicon.png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=3ed5337a">
-<link rel="stylesheet" href="/assets/matryca.css?v=ed4b70df">
+<link rel="stylesheet" href="/assets/matryca.css?v=05c6ca17">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulator ogona karmicznego","url":"https://moontasia.pl/ogon-karmiczny/","applicationCategory":"LifestyleApplication","operatingSystem":"Wszystkie","inLanguage":"pl-PL","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://moontasia.pl/"},{"@type":"ListItem","position":2,"name":"Ogon karmiczny","item":"https://moontasia.pl/ogon-karmiczny/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jak obliczyć ogon karmiczny?","acceptedAnswer":{"@type":"Answer","text":"Z daty urodzenia: A to dzień, B miesiąc, C suma cyfr roku. Potem D = A + B + C, I = A + D i środek = I + D, wszystko zredukowane do liczb od 1 do 22. Ogon karmiczny to trzy liczby I – środek – D. Kalkulator na tej stronie zrobi to za Ciebie i pokaże każdy krok."}},{"@type":"Question","name":"Czy ogon karmiczny i karmiczny ogon to to samo?","acceptedAnswer":{"@type":"Answer","text":"Tak, to dwie nazwy tej samej części matrycy przeznaczenia."}},{"@type":"Question","name":"Czy ogon karmiczny to coś złego?","acceptedAnswer":{"@type":"Answer","text":"Nie. To tematy do przepracowania, a nie wyrok. Każda energia ogona ma stronę „w minusie”, która się powtarza, i stronę „w plusie”, która pokazuje kierunek przemiany."}},{"@type":"Question","name":"Gdzie zobaczę pełną matrycę?","acceptedAnswer":{"@type":"Answer","text":"W kalkulatorze matrycy przeznaczenia. Pokazuje ogon karmiczny razem z talentami, linią miłości i pieniędzy oraz cyklami życia."}}]}</script>
@@ -61,6 +61,7 @@
             <a href="/ascendent/">Kalkulator ascendentu<small>znak wschodzący, Słońce i MC</small></a>
             <a href="/znak-ksiezyca/">Znak Księżyca<small>Twoje emocje i potrzeby</small></a>
             <a href="/zgodnosc-znakow/">Zgodność znaków zodiaku<small>czy pasujecie do siebie?</small></a>
+            <a href="/horoskop-chinski/">Horoskop chiński<small>Twój znak i rok Kozy 2027</small></a>
           </div>
         </li>
         <li><a href="/blog/">Blog</a></li>
@@ -83,7 +84,7 @@
       </div>
       <div class="err" id="k-err"></div>
   </div>
-  <div id="k-result" style="display:none"><div class="ascres" id="k-cards"></div><div class="panel" id="k-desc" style="margin-top:14px"></div></div>
+  <div id="k-result" style="display:none"><div class="ascres" id="k-cards"></div><div class="panel" id="k-desc" style="margin-top:14px"></div><p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij wynik</button></p></div>
   <div class="disclaimer">Obliczenia wykonywane są w Twojej przeglądarce, a dane nie są nigdzie wysyłane. Astrologia i numerologia to narzędzia do refleksji i samopoznania, a nie nauka ani przepowiednia.</div>
   <article class="prose">
     
@@ -104,7 +105,7 @@
     </ul>
     <p>Więcej przykładów i wskazówek znajdziesz w artykule <a href="/blog/ogon-karmiczny/">Ogon karmiczny: jak go obliczyć i odczytać</a>, a znaczenie wszystkich liczb w artykule <a href="/blog/arkana-w-matrycy-przeznaczenia/">Energie w matrycy przeznaczenia 1–22</a>.</p>
     <h2>Inne kalkulatory</h2>
-    <div class="tool-links"><a href="/matryca/"><b>Matryca przeznaczenia</b><small>22 energie z daty urodzenia</small></a><a href="/matryca-partnerska/"><b>Matryca partnerska</b><small>energia Waszej relacji</small></a><a href="/ascendent/"><b>Kalkulator ascendentu</b><small>znak wschodzący, Słońce i MC</small></a><a href="/tarot-tak-nie-3-karty/"><b>Tarot tak/nie z 3 kart</b><small>pewniejsza odpowiedź z trzech kart</small></a><a href="/znak-ksiezyca/"><b>Znak Księżyca</b><small>Twoje emocje i potrzeby</small></a><a href="/karta-urodzenia/"><b>Karta urodzenia w tarocie</b><small>karta duszy i karta roku</small></a><a href="/liczba-drogi-zycia/"><b>Liczba drogi życia</b><small>numerologia i rok osobisty</small></a><a href="/zgodnosc-znakow/"><b>Zgodność znaków zodiaku</b><small>czy pasujecie do siebie?</small></a></div>
+    <div class="tool-links"><a href="/matryca/"><b>Matryca przeznaczenia</b><small>22 energie z daty urodzenia</small></a><a href="/matryca-partnerska/"><b>Matryca partnerska</b><small>energia Waszej relacji</small></a><a href="/ascendent/"><b>Kalkulator ascendentu</b><small>znak wschodzący, Słońce i MC</small></a><a href="/horoskop-chinski/"><b>Horoskop chiński</b><small>Twój znak i rok Kozy 2027</small></a><a href="/tarot-tak-nie-3-karty/"><b>Tarot tak/nie z 3 kart</b><small>pewniejsza odpowiedź z trzech kart</small></a><a href="/znak-ksiezyca/"><b>Znak Księżyca</b><small>Twoje emocje i potrzeby</small></a><a href="/karta-urodzenia/"><b>Karta urodzenia w tarocie</b><small>karta duszy i karta roku</small></a><a href="/liczba-drogi-zycia/"><b>Liczba drogi życia</b><small>numerologia i rok osobisty</small></a><a href="/zgodnosc-znakow/"><b>Zgodność znaków zodiaku</b><small>czy pasujecie do siebie?</small></a></div>
     <h2>Najczęstsze pytania</h2>
       <div class="faq">
         <details><summary>Jak obliczyć ogon karmiczny?</summary><p>Z daty urodzenia: A to dzień, B miesiąc, C suma cyfr roku. Potem D = A + B + C, I = A + D i środek = I + D, wszystko zredukowane do liczb od 1 do 22. Ogon karmiczny to trzy liczby I – środek – D. Kalkulator na tej stronie zrobi to za Ciebie i pokaże każdy krok.</p></details>
@@ -176,6 +177,7 @@
         <li><a href="/karta-urodzenia/">Karta urodzenia</a></li>
         <li><a href="/liczba-drogi-zycia/">Liczba drogi życia</a></li>
         <li><a href="/zgodnosc-znakow/">Zgodność znaków</a></li>
+        <li><a href="/horoskop-chinski/">Horoskop chiński</a></li>
       </ul>
     </div>
     <div>
@@ -194,7 +196,8 @@
 <script src="/assets/nav.js?v=f6e85c17" defer></script>
 <script src="/assets/consent.js?v=dc26411b" defer></script>
 <!--/FOOTER-->
-<script src="/assets/matryca.js?v=279bf33a"></script>
-<script src="/assets/astro.js?v=c9a28347"></script>
+<script src="/assets/matryca.js?v=2aeea7ad"></script>
+<script src="/assets/astro.js?v=1d8c6fff"></script>
+<script src="/assets/share.js?v=b0850d9c"></script>
 </body>
 </html>

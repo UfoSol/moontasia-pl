@@ -655,7 +655,7 @@ ${t.tarot ? `<script>window.CARD_META=${JSON.stringify(CARDS.map(c => ({ url: c.
     const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: t.appName, url: SITE + t.path, applicationCategory: "LifestyleApplication", operatingSystem: "Wszystkie", inLanguage: "pl-PL", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "PLN" } };
     write(t.path.slice(1) + "index.html", page({
       path: t.path, title: t.title, description: t.description, css: ["/assets/matryca.css"],
-      scripts: t.tarot ? ["/data.js", "/assets/yn3.js"] : ["/assets/matryca.js", "/assets/astro.js"], ld: [appLd, bc.ld, faq.ld], body,
+      scripts: t.tarot ? ["/data.js", "/assets/yn3.js"] : ["/assets/matryca.js", "/assets/astro.js", "/assets/share.js"], ld: [appLd, bc.ld, faq.ld], body,
     }));
     addToSitemap(t.path, "0.9");
   }
@@ -674,7 +674,7 @@ for (const p of MANUAL_PAGES) {
 
 // ---------- wersje plików CSS/JS (żeby przeglądarki nie trzymały starych stylów) ----------
 import crypto from "node:crypto";
-const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "assets/yn3.js", "blog/blog.css", "app.js", "data.js"];
+const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "assets/yn3.js", "assets/share.js", "blog/blog.css", "app.js", "data.js"];
 const version = f => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 const VERSIONS = Object.fromEntries(ASSETS.map(f => [f, version(f)]));
 function allHtml(dir) {
