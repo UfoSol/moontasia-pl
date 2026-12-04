@@ -688,6 +688,69 @@ const PAIR_PAGES = [];
 const PAIRS_GRID = `<h2>Zgodność wszystkich par znaków</h2>
     <div class="pp-grid">${SIGNS.map((A, i) => `<div><b>${A.sym}\uFE0E ${A.n}</b>${SIGNS.map((B, j) => `<a href="/zgodnosc-znakow/${pairSlug(i, j)}/">z ${B.ins}</a>`).join("")}</div>`).join("")}</div>`;
 
+// ---------- horoskop dzienny (tarot dla znaków) ----------
+{
+  const msrc = read("assets/matryca.js");
+  const grab = name => { const i = msrc.indexOf(`const ${name} = {`); let d = 0; const j = msrc.indexOf("{", i);
+    for (let k = j; ; k++) { if (msrc[k] === "{") d++; if (msrc[k] === "}") { d--; if (!d) return vm.runInNewContext("(" + msrc.slice(j, k + 1) + ")"); } } };
+  const SUN = grab("SUN_DESC"), ASC = grab("ASC_DESC");
+  const cardMeta = `<script>window.CARD_META=${JSON.stringify(CARDS.map(c => ({ url: c.url, img: webp(c.file, "m") })))};</script>`;
+  const scripts = ["/data.js", "/love.js", "/assets/horoskop.js", "/assets/share.js"];
+  const hubBc = breadcrumbs([["Strona główna", "/"], ["Horoskop dzienny", "/horoskop/"]]);
+  const hubBody = `<main class="page">
+  ${hubBc.html}
+  <div class="page-hero">
+    <h1>Horoskop dzienny – tarot na dziś dla każdego znaku</h1>
+    <p class="hero-aka">horoskop na dziś · karta dnia dla znaku · horoskop na jutro</p>
+    <p>Każdego dnia każdy znak zodiaku dostaje swoją kartę tarota z przesłaniem, wskazówką i odpowiedzią w miłości. <span id="hd-today"></span></p>
+  </div>
+  <div class="hd-grid">${SIGNS.map((A, i) => `<a href="/horoskop/${A.s}/"><span class="hd-sym">${A.sym}\uFE0E</span><b>${A.n}</b><small>${A.dates}</small><em data-hd-sign="${i}">karta dnia</em></a>`).join("")}</div>
+  <article class="prose">
+    <h2>Jak działa tarotowy horoskop dzienny?</h2>
+    <p>Dla każdego znaku codziennie losujemy jedną kartę tarota. Karta jest ta sama dla wszystkich osób spod danego znaku przez cały dzień, a o północy zmienia się na nową. Opis zawiera przesłanie dnia, co warto zrobić, czego unikać i jak karta wpływa na miłość. Możesz też zajrzeć do karty na jutro.</p>
+    <p>To ogólna wskazówka dla znaku. Osobistą kartę wylosujesz w <a href="/karta-dnia/">karcie dnia</a>, a na konkretne pytanie odpowie <a href="/tarot-tak-nie/">tarot tak/nie</a>. Nie znasz swojego znaku? Sprawdź <a href="/blog/znaki-zodiaku-daty/">daty znaków zodiaku</a>.</p>
+  </article>
+</main>${cardMeta}`;
+  write("horoskop/index.html", page({ path: "/horoskop/", title: "Horoskop dzienny na dziś – tarot dla każdego znaku zodiaku | Moontasia",
+    description: "Horoskop dzienny z kartą tarota dla każdego znaku zodiaku: przesłanie na dziś, co warto zrobić, czego unikać i miłość. Do tego horoskop na jutro. Za darmo, codziennie nowy.",
+    css: ["/assets/matryca.css"], scripts, ld: [hubBc.ld], body: hubBody }));
+  addToSitemap("/horoskop/", "0.9");
+  SIGNS.forEach((A, i) => {
+    const url = `/horoskop/${A.s}/`, S = SUN[A.n], X = ASC[A.n];
+    const bc = breadcrumbs([["Strona główna", "/"], ["Horoskop dzienny", "/horoskop/"], [A.n, url]]);
+    const faq = faqBlock([
+      [`Jak często zmienia się horoskop dla znaku ${A.n}?`, "Codziennie o północy. Przez cały dzień wszystkie osoby spod tego znaku widzą tę samą kartę."],
+      [`Jakie daty ma znak ${A.n}?`, `${A.n} to osoby urodzone w dniach ${A.dates}. Przy datach granicznych sprawdź znak w kalkulatorze ascendentu, który liczy położenie Słońca dokładnie.`],
+    ]);
+    const body = `<main class="page">
+  ${bc.html}
+  <div class="page-hero">
+    <h1>${A.sym}\uFE0E ${A.n} – horoskop dzienny na dziś i jutro</h1>
+    <p class="hero-aka">${A.dates} · ${A.el} · ${A.ruler}</p>
+  </div>
+  <div class="hd-tabs"><button type="button" data-hd-day="0" class="active">Dziś</button><button type="button" data-hd-day="1">Jutro</button></div>
+  <div class="panel" id="hd-box" data-sign="${i}"><p>Ładuję kartę dnia…</p></div>
+  <p class="share-row"><button class="go share-btn" type="button" data-share>Udostępnij kartę dnia</button></p>
+  <article class="prose">
+    <h2>${A.n}: charakter znaku</h2>
+    <p>${A.n} to ${S.core}. ${S.d} ${A.n} ${A.love}.</p>
+    <ul>
+      <li><strong>Mocne strony:</strong> ${X.strong}.</li>
+      <li><strong>Wyzwania:</strong> ${X.chall}.</li>
+    </ul>
+    <p>Sprawdź też <a href="/zgodnosc-znakow/">zgodność ${A.gen} z innymi znakami</a>, opis <a href="/blog/ksiezyc-w-znakach-zodiaku/#ksiezyc-${A.s}">Księżyca w tym znaku</a> i <a href="/blog/ascendent-w-znakach-zodiaku/#ascendent-${A.s}">ascendentu</a>.</p>
+    ${faq.html}
+    <h2>Horoskop dla innych znaków</h2>
+    <p class="pp-links">${SIGNS.filter((_, k) => k !== i).map(o => `<a href="/horoskop/${o.s}/">${o.n}</a>`).join(" · ")}</p>
+  </article>
+</main>${cardMeta}`;
+    write(url.slice(1) + "index.html", page({ path: url, title: `Horoskop dzienny ${A.n} – tarot na dziś i jutro dla ${A.gen} | Moontasia`,
+      description: `Horoskop dzienny dla znaku ${A.n} (${A.dates}): karta tarota na dziś i na jutro, przesłanie dnia, co warto zrobić, czego unikać i co czeka Cię w miłości.`,
+      css: ["/assets/matryca.css"], scripts, ld: [bc.ld, faq.ld], body }));
+    addToSitemap(url, "0.8");
+  });
+}
+
 // ---------- kalkulatory astrologii i numerologii ----------
 {
   const MAJOR = CARDS.slice(0, 22).map(c => ({ pl: c.pl, url: c.url, img: webp(c.file, "m") }));
@@ -746,7 +809,7 @@ for (const p of MANUAL_PAGES) {
 
 // ---------- wersje plików CSS/JS (żeby przeglądarki nie trzymały starych stylów) ----------
 import crypto from "node:crypto";
-const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "assets/yn3.js", "assets/share.js", "blog/blog.css", "app.js", "data.js"];
+const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "assets/yn3.js", "assets/share.js", "assets/horoskop.js", "blog/blog.css", "app.js", "data.js"];
 const version = f => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 const VERSIONS = Object.fromEntries(ASSETS.map(f => [f, version(f)]));
 function allHtml(dir) {
