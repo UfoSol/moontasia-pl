@@ -339,3 +339,27 @@ document.getElementById("z-go")?.addEventListener("click",()=>{
   document.getElementById("z-res").style.display="block";
   document.getElementById("z-res").scrollIntoView({behavior:"smooth"});
 });
+
+// ================= KALKULATOR OGONA KARMICZNEGO =================
+document.getElementById("k-go")?.addEventListener("click",()=>{
+  const err=document.getElementById("k-err"); err.textContent="";
+  const dt=parseDate("k-date");
+  if(!dt){ err.textContent="Podaj datę urodzenia."; return; }
+  const M=computeMatrix(dt.d,dt.m,dt.y);
+  const tail=[M.I,M.KT2,M.D], roles=["Źródło wzorca","Jak przejawia się na co dzień","Lekcja do domknięcia"];
+  document.getElementById("k-cards").innerHTML = tail.map((v,i)=>
+    `<div class="infocard${i===2?" sun-card":""}">${i===2?'<span class="sun-badge">Najważniejsza lekcja</span>':""}<h3>${roles[i]}</h3>
+      <div class="lp-num" style="font-size:3.2rem">${v}</div><div class="big">${ARKANA[v].name}</div>
+      <p class="kw">${ARKANA[v].kw}</p></div>`).join("");
+  document.getElementById("k-desc").innerHTML =
+    `<p class="calc-line">A = ${M.A} (dzień) · B = ${M.B} (miesiąc) · C = ${M.C} (rok) → D = A + B + C = ${M.D} → I = A + D = ${M.I} → środek = I + D = ${M.KT2}</p>
+     <h2 class="sec" style="margin-top:6px">Twój ogon karmiczny: ${tail.join(" – ")}</h2>
+     <p>Czytaj go jak historię: <b>${M.I} (${ARKANA[M.I].name})</b> to źródło wzorca, często z rodu lub wcześniejszych doświadczeń, <b>${M.KT2} (${ARKANA[M.KT2].name})</b> pokazuje, jak ten wzorzec przejawia się w codziennym życiu, a <b>${M.D} (${ARKANA[M.D].name})</b> to lekcja, którą masz domknąć. Cechy „w minusie” opisują to, co się powtarza, a cechy „w plusie” kierunek przemiany.</p>
+     ${tail.map((v,i)=>`<div class="infocard" style="margin-top:12px"><h3>${roles[i]}: ${v} · ${ARKANA[v].name}</h3>
+       <p>${ARKANA[v].opis}</p>
+       <div class="asc-sections"><div><h4>W minusie (to, co się powtarza)</h4><p>${ARKANA[v].minus}</p></div>
+       <div><h4>W plusie (kierunek przemiany)</h4><p>${ARKANA[v].plus}</p></div></div></div>`).join("")}
+     <p style="margin-top:14px">Ogon karmiczny to tylko część matrycy. Zobacz pełną <a href="/matryca/">matrycę przeznaczenia</a> z talentami, linią miłości i pieniędzy, a więcej o czytaniu ogona przeczytasz w artykule <a href="/blog/ogon-karmiczny/">Ogon karmiczny: jak go obliczyć i odczytać</a>.</p>`;
+  document.getElementById("k-result").style.display="block";
+  document.getElementById("k-result").scrollIntoView({behavior:"smooth"});
+});

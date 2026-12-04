@@ -10,6 +10,125 @@ import { LEGACY_POSTS } from "./legacy.mjs";
 
 const NEW_POSTS = [
   {
+    slug: "tarot-tak-czy-nie",
+    title: "Tarot tak czy nie: jak pytać karty i czytać odpowiedź",
+    seoTitle: "Tarot tak czy nie – jak zadać pytanie i które karty mówią tak | Moontasia",
+    description: "Jak działa tarot tak czy nie? Jak zadać pytanie, czym różni się odpowiedź z 1 i z 3 kart oraz które karty tarota oznaczają „tak”, a które „nie”. Z darmowym losowaniem online.",
+    category: "Rozkłady",
+    date: "2026-12-04",
+    lead: "Tarot tak czy nie to najszybszy sposób, by zapytać karty o konkretną sprawę. Wyjaśniamy, jak sformułować pytanie, kiedy wystarczy jedna karta, a kiedy lepiej wylosować trzy, i które karty najczęściej odpowiadają „tak”.",
+    cta: ["/tarot-tak-nie-3-karty/", "Zapytaj karty: tak czy nie?"],
+    body: `
+    <h2>Jak zadać pytanie tak/nie?</h2>
+    <ul>
+      <li><strong>Jedna sprawa naraz.</strong> „Czy dostanę tę pracę?” zamiast „Czy dostanę pracę i się przeprowadzę?”.</li>
+      <li><strong>Pytaj o siebie.</strong> „Czy warto, żebym napisała pierwsza?” daje więcej niż „Czy on o mnie myśli?”.</li>
+      <li><strong>Określ czas</strong>, jeśli ma znaczenie: „Czy w tym miesiącu…”.</li>
+      <li><strong>Przyjmij pierwszą odpowiedź.</strong> Losowanie do skutku odbiera odczytowi sens.</li>
+    </ul>
+    <p>Więcej przykładów dobrych pytań znajdziesz w artykule <a href="/blog/pytania-do-tarota/">Pytania do tarota</a>.</p>
+
+    <h2>Jedna karta czy trzy?</h2>
+    <ul>
+      <li><strong><a href="/tarot-tak-nie/">Tarot tak nie z 1 karty</a></strong>: szybka odpowiedź na prostą sprawę.</li>
+      <li><strong><a href="/tarot-tak-nie-3-karty/">Tarot tak nie z 3 kart</a></strong>: pewniejsza odpowiedź. Widzisz, ile kart mówi „tak”, a ile „nie”, oraz która karta przechyla wynik. Dobra przy ważnych decyzjach.</li>
+    </ul>
+
+    <h2>Pięć odpowiedzi kart</h2>
+    <p>Na Moontasii każda karta daje jedną z pięciu odpowiedzi: <strong>tak, raczej tak, niejasne, raczej nie albo nie</strong>. Odwrócona karta często zmienia odpowiedź, zwykle na słabszą albo przeciwną.</p>
+
+    <h2>Karty, które mówią „tak”</h2>
+    <p>Najmocniejsze „tak” dają <a href="/znaczenie-kart/slonce/">Słońce</a>, <a href="/znaczenie-kart/swiat/">Świat</a>, <a href="/znaczenie-kart/gwiazda/">Gwiazda</a> i <a href="/znaczenie-kart/as-kielichow/">As Kielichów</a>. Na „tak” odpowiadają też m.in. Mag, Cesarzowa, Kochankowie, Rydwan, Koło Fortuny, Dziesiątka Kielichów, Czwórka i Szóstka Buław oraz Dziewiątka Pentakli. W sumie 40 z 78 kart w pozycji prostej to wyraźne „tak”.</p>
+
+    <h2>Karty, które mówią „nie”</h2>
+    <p>Wyraźne „nie” to przede wszystkim <a href="/znaczenie-kart/wieza/">Wieża</a>, <a href="/znaczenie-kart/diabel/">Diabeł</a>, <a href="/znaczenie-kart/smierc/">Śmierć</a> i <a href="/znaczenie-kart/wisielec/">Wisielec</a>, a z Małych Arkanów większość Mieczy (np. Trójka, Dziewiątka i Dziesiątka Mieczy) oraz Piątki: Pentakli, Buław i Kielichów.</p>
+
+    <h2>Karty „niejasne”</h2>
+    <p>Kapłanka, Hierofant, Pustelnik, Umiarkowanie i Księżyc często odpowiadają „to jeszcze nie jest przesądzone”. Takie karty podpowiadają, że wynik zależy od Ciebie albo że brakuje informacji. Wtedy warto zadać pytanie otwarte w <a href="/rozklad-3-karty/">rozkładzie na 3 karty</a>.</p>
+
+    <div class="callout"><p>Pełną listę odpowiedzi tak/nie dla wszystkich 78 kart, w pozycji prostej i odwróconej, znajdziesz w tabeli na stronie <a href="/tarot-tak-nie/">tarot tak nie online</a>.</p></div>`,
+  },
+  {
+    slug: "rok-2027-numerologia",
+    title: "Rok 2027 w numerologii: rok uniwersalny 11 i Twój rok osobisty",
+    seoTitle: "Rok 2027 w numerologii – co przyniesie rok 11 i jak policzyć rok osobisty | Moontasia",
+    description: "Co oznacza rok 2027 w numerologii? 2 + 0 + 2 + 7 = 11, czyli rok mistrzowski. Znaczenie roku uniwersalnego, jak policzyć swój rok osobisty 2027 i co oznacza każda liczba od 1 do 9.",
+    category: "Numerologia",
+    date: "2026-12-04",
+    lead: "W numerologii każdy rok ma swoją energię. Rok 2027 sumuje się do liczby 11, czyli liczby mistrzowskiej. Wyjaśniamy, co to oznacza dla nas wszystkich i jak policzyć Twój osobisty rok 2027.",
+    cta: ["/liczba-drogi-zycia/", "Policz swój rok osobisty 2027"],
+    body: `
+    <h2>Rok uniwersalny 2027 = 11</h2>
+    <p>Rok uniwersalny liczy się z cyfr roku: <strong>2 + 0 + 2 + 7 = 11</strong>. Jedenastka to liczba mistrzowska, której w numerologii zwykle się nie redukuje. Jeśli jednak ją zsumujesz (1 + 1), otrzymasz <strong>2</strong>, więc rok 2027 łączy energię obu liczb.</p>
+    <ul>
+      <li><strong>11, energia inspiracji:</strong> intuicja, przebudzenie, ważne idee i ludzie, którzy pociągają za sobą innych.</li>
+      <li><strong>2, energia współpracy:</strong> relacje, partnerstwa, dyplomacja i cierpliwość.</li>
+    </ul>
+    <p>To może być rok, w którym bardziej niż solowe działanie liczą się sojusze, rozmowy i słuchanie intuicji. W tarocie liczbie 11 odpowiada <a href="/znaczenie-kart/sprawiedliwosc/">Sprawiedliwość</a>, a liczbie 2 <a href="/znaczenie-kart/kaplanka/">Kapłanka</a>: równowaga i wewnętrzna mądrość.</p>
+
+    <h2>Jak policzyć swój rok osobisty 2027?</h2>
+    <ol>
+      <li>Zredukuj dzień urodzenia do jednej cyfry (np. 29 → 2 + 9 = 11 → 1 + 1 = 2).</li>
+      <li>Zredukuj miesiąc urodzenia (np. 11 → 1 + 1 = 2).</li>
+      <li>Zredukuj rok 2027 (2 + 0 + 2 + 7 = 11 → 2).</li>
+      <li>Dodaj wyniki i zredukuj do jednej cyfry: 2 + 2 + 2 = <strong>6</strong>.</li>
+    </ol>
+    <p>Szybciej policzysz to w <a href="/liczba-drogi-zycia/">kalkulatorze liczby drogi życia</a>: wpisz datę urodzenia, a w polu „Na który rok?” wpisz 2027.</p>
+
+    <h2>Co oznacza Twój rok osobisty?</h2>
+    <ul>
+      <li><strong>1:</strong> nowy, dziewięcioletni cykl. Czas siać: nowe projekty, decyzje i odwaga.</li>
+      <li><strong>2:</strong> cierpliwość, współpraca i relacje. Sprawy rosną powoli.</li>
+      <li><strong>3:</strong> radość, twórczość i kontakty z ludźmi.</li>
+      <li><strong>4:</strong> praca, porządek i fundamenty. Mniej fajerwerków, więcej konkretów.</li>
+      <li><strong>5:</strong> zmiany, wolność i niespodzianki. Dobry czas na podróże.</li>
+      <li><strong>6:</strong> dom, rodzina, miłość i odpowiedzialność.</li>
+      <li><strong>7:</strong> refleksja, nauka i rozwój duchowy.</li>
+      <li><strong>8:</strong> sukces, pieniądze i kariera. Zbierasz owoce pracy.</li>
+      <li><strong>9:</strong> domykanie cyklu i robienie miejsca na nowe.</li>
+    </ul>
+
+    <div class="callout"><p>Chcesz jeszcze jednej podpowiedzi na nowy rok? Sprawdź swoją <a href="/blog/karta-roku-2027/">kartę roku 2027 w tarocie</a> i zrób <a href="/blog/rozklad-tarota-na-nowy-rok/">rozkład tarota na nowy rok</a>.</p></div>`,
+  },
+  {
+    slug: "rozklad-tarota-na-nowy-rok",
+    title: "Rozkład tarota na nowy rok: 12 kart na 12 miesięcy",
+    seoTitle: "Rozkład tarota na nowy rok 2027 – 12 kart na każdy miesiąc i rozkład intencji | Moontasia",
+    description: "Jak zrobić rozkład tarota na nowy rok: 12 kart na 12 miesięcy, krótszy rozkład intencji na 3 karty i wskazówki, jak czytać karty na cały rok. Idealny rytuał na sylwestra i Nowy Rok.",
+    category: "Rozkłady",
+    date: "2026-12-04",
+    lead: "Przełom roku to najlepszy moment na tarot. Poniżej znajdziesz dwa rozkłady na nowy rok: pełny, z kartą na każdy miesiąc, i krótki, na intencje, który zrobisz w pięć minut.",
+    cta: ["/rozklad-3-karty/", "Zrób rozkład intencji na 3 karty"],
+    body: `
+    <h2>Rozkład 1: 12 kart na 12 miesięcy</h2>
+    <p>Potrzebujesz własnej talii i chwili spokoju. Potasuj karty, myśląc o nadchodzącym roku, i wyłóż 12 kart w kole jak na tarczy zegara, zaczynając od pozycji „godzina pierwsza”.</p>
+    <ol>
+      <li>Karta 1 to styczeń, karta 2 luty i tak dalej, aż do grudnia.</li>
+      <li>Możesz dołożyć 13. kartę na środek: główny temat całego roku.</li>
+      <li>Zapisz karty w notesie albo zrób zdjęcie. Na początku każdego miesiąca wróć do jego karty.</li>
+    </ol>
+    <p><strong>Jak czytać?</strong> Nie traktuj kart jak prognozy pogody. Każda karta to temat miesiąca: na co zwrócić uwagę i jaka energia może się pojawić. Dużo Kielichów w danym kwartale? Ten czas będzie ważny dla relacji. Buławy? Czas działania i projektów. Znaczenia kolorów przypomnisz sobie w przewodnikach po <a href="/blog/kielichy-w-tarocie/">Kielichach</a>, <a href="/blog/bulawy-w-tarocie/">Buławach</a>, <a href="/blog/miecze-w-tarocie/">Mieczach</a> i <a href="/blog/pentakle-w-tarocie/">Pentaklach</a>.</p>
+
+    <h2>Rozkład 2: intencje na nowy rok (3 karty)</h2>
+    <p>Nie masz talii albo czasu? Zrób ten rozkład online w <a href="/rozklad-3-karty/">rozkładzie na 3 karty</a>, wpisując pytanie: „Czego potrzebuję w nowym roku?”.</p>
+    <ul>
+      <li><strong>Karta 1:</strong> co zostawiam w starym roku.</li>
+      <li><strong>Karta 2:</strong> czego mam się nauczyć w nowym roku.</li>
+      <li><strong>Karta 3:</strong> co pomoże mi osiągnąć cele.</li>
+    </ul>
+
+    <h2>Rytuał na sylwestra krok po kroku</h2>
+    <ol>
+      <li>Zapal świecę i zapisz trzy rzeczy, za które dziękujesz mijającemu rokowi.</li>
+      <li>Zrób jeden z rozkładów powyżej.</li>
+      <li>Do każdej karty dopisz jedną intencję, np. przy Cesarzowej: „więcej troski o siebie”.</li>
+      <li>Sprawdź swoją <a href="/blog/karta-roku-2027/">kartę roku 2027</a> i <a href="/blog/rok-2027-numerologia/">rok osobisty w numerologii</a>.</li>
+      <li>Schowaj notatki i wróć do nich w kolejnych pełniach Księżyca.</li>
+    </ol>
+
+    <div class="callout"><p>Wylosowała się trudna karta, np. Wieża albo Dziesiątka Mieczy? Nie traktuj jej jak wyroku. W rozkładzie rocznym takie karty zwykle pokazują moment zmiany, po którym robi się lżej. Przeczytaj też <a href="/blog/kombinacje-kart-tarota/">jak łączyć karty w odczycie</a>.</p></div>`,
+  },
+  {
     slug: "wielkie-arkana-znaczenie",
     title: "Wielkie Arkana: znaczenie wszystkich 22 kart tarota",
     seoTitle: "Wielkie Arkana tarota – znaczenie 22 kart od Głupca do Świata | Moontasia",
@@ -365,6 +484,24 @@ const NEW_POSTS = [
     </ol>
     <p><strong>Przykład:</strong> urodziny 14 maja → 14 + 5 + 2027 = 2046 → 2 + 0 + 4 + 6 = <strong>12, Wisielec</strong>.</p>
     <p>Najszybciej policzysz to w <a href="/karta-urodzenia/">kalkulatorze karty urodzenia</a>: wpisz datę urodzenia, a w polu „Na który rok?” wpisz 2027.</p>
+    <div class="callout yc-box">
+      <p><strong>Policz swoją kartę roku 2027 tutaj:</strong></p>
+      <p class="yc-form"><label>Dzień urodzin <input type="number" id="yc-d" min="1" max="31" placeholder="np. 14"></label> <label>Miesiąc <input type="number" id="yc-m" min="1" max="12" placeholder="np. 5"></label> <button type="button" class="btn-main" id="yc-go">Pokaż kartę</button></p>
+      <p id="yc-out" aria-live="polite"></p>
+    </div>
+    <script>
+    (function(){
+      var N=["Głupiec", "Mag", "Kapłanka", "Cesarzowa", "Cesarz", "Hierofant", "Kochankowie", "Rydwan", "Siła", "Pustelnik", "Koło Fortuny", "Sprawiedliwość", "Wisielec", "Śmierć", "Umiarkowanie", "Diabeł", "Wieża", "Gwiazda", "Księżyc", "Słońce", "Sąd", "Świat"], S=["glupiec", "mag", "kaplanka", "cesarzowa", "cesarz", "hierofant", "kochankowie", "rydwan", "sila", "pustelnik", "kolo-fortuny", "sprawiedliwosc", "wisielec", "smierc", "umiarkowanie", "diabel", "wieza", "gwiazda", "ksiezyc", "slonce", "sad", "swiat"];
+      function ds(n){return String(n).split("").reduce(function(a,b){return a+ +b},0)}
+      document.getElementById("yc-go").addEventListener("click",function(){
+        var d=+document.getElementById("yc-d").value, m=+document.getElementById("yc-m").value, o=document.getElementById("yc-out");
+        if(!(d>=1&&d<=31&&m>=1&&m<=12)){o.textContent="Wpisz dzień (1–31) i miesiąc (1–12).";return}
+        var s=d+m+2027, n=s, steps=[]; while(n>21){var x=ds(n);steps.push(String(n).split("").join(" + ")+" = "+x);n=x}
+        o.innerHTML=d+" + "+m+" + 2027 = "+s+(steps.length?" → "+steps.join(" → "):"")+"<br>Twoja karta roku 2027: <strong>"+n+". "+N[n]+"</strong>. Opis znajdziesz na liście poniżej, a pełne znaczenie karty <a href='/znaczenie-kart/"+S[n]+"/'>tutaj</a>.";
+      });
+    })();
+    </script>
+
     <div class="callout"><p>Karta roku obowiązuje od Twoich urodzin w 2027 roku do kolejnych urodzin. Jeśli masz urodziny w grudniu, przez większą część 2027 roku działa jeszcze karta roku 2026.</p></div>
 
     <h2>Co oznacza Twoja karta roku?</h2>
@@ -1304,7 +1441,7 @@ const NEW_POSTS = [
     category: "Numerologia",
     date: "2026-11-02",
     lead: "Ogon karmiczny to jedna z najbardziej intrygujących części matrycy przeznaczenia. Trzy liczby u dołu matrycy opisują wzorce, które przynosisz z przeszłości, i lekcję, którą masz domknąć w tym życiu.",
-    cta: ["/matryca/", "Oblicz swój ogon karmiczny"],
+    cta: ["/ogon-karmiczny/", "Oblicz swój ogon karmiczny"],
     body: `
     <h2>Gdzie jest ogon karmiczny?</h2>
     <p>W <a href="/matryca/">matrycy przeznaczenia</a> ogon karmiczny to trzy punkty u dołu figury: róg kwadratu po lewej (punkt I), punkt pośredni i dolny wierzchołek rombu (punkt D). Kalkulator na Moontasii wylicza je automatycznie i pokazuje w osobnej sekcji „Ogon karmiczny”.</p>
@@ -1317,7 +1454,7 @@ const NEW_POSTS = [
       <li>Środek ogona = I + D (zredukowane).</li>
     </ol>
     <p><strong>Przykład:</strong> 14.03.1992 → A = 14, B = 3, C = 1 + 9 + 9 + 2 = 21. D = 14 + 3 + 21 = 38 → 3 + 8 = 11. I = 14 + 11 = 25 → 7. Środek = 7 + 11 = 18. Ogon karmiczny: <strong>7 – 18 – 11</strong>.</p>
-    <p>Nie chcesz liczyć ręcznie? <a href="/matryca/">Kalkulator matrycy</a> zrobi to za Ciebie w sekundę.</p>
+    <p>Nie chcesz liczyć ręcznie? <a href="/ogon-karmiczny/">Kalkulator ogona karmicznego</a> zrobi to za Ciebie w sekundę i od razu pokaże opis każdej liczby.</p>
 
     <h2>Jak czytać trzy liczby ogona?</h2>
     <ul>

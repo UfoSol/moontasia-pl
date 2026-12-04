@@ -146,4 +146,33 @@ details.tech p{margin-top:6px}
 .tool-links small{color:var(--text-dim);font-size:.85rem}
 @media (max-width:520px){.compat-score{width:104px;height:104px}.compat-score b{font-size:1.4rem}.compat-sign span{font-size:2rem}}
 /* wyniki nie chowają się pod przyklejonym menu po przewinięciu */
-#s-result,#c-result,#a-result,#m-result,#b-result,#l-result,#z-res{scroll-margin-top:96px}
+#s-result,#c-result,#a-result,#m-result,#b-result,#l-result,#z-res,#k-result{scroll-margin-top:110px}
+
+/* ---------- tarot tak/nie z 3 kart ---------- */
+.verdict-badge{display:inline-block;padding:10px 28px;border-radius:30px;font-size:1.3rem;letter-spacing:.5px;border:2px solid}
+.verdict-badge.v-yes{background:rgba(127,191,127,.15);color:var(--good);border-color:var(--good)}
+.verdict-badge.v-leanyes{background:rgba(127,191,127,.1);color:var(--good);border-color:var(--good)}
+.verdict-badge.v-unclear{background:rgba(217,192,127,.12);color:var(--mid);border-color:var(--mid)}
+.verdict-badge.v-leanno{background:rgba(217,138,138,.1);color:var(--bad);border-color:var(--bad)}
+.verdict-badge.v-no{background:rgba(217,138,138,.15);color:var(--bad);border-color:var(--bad)}
+#y3-echo{text-align:center;font-style:italic;color:var(--accent-soft);min-height:1.4em;margin:8px 0 4px}
+.y3-cards{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:12px 0 4px}
+.y3-card{background:none;border:0;color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(96px,26vw,170px);padding:0}
+.y3-pos{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);min-height:2.4em;text-align:center}
+.y3-face{display:block;width:100%;aspect-ratio:7/12;border-radius:10px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45);border:2px solid #d9b8da;background:#f4ecd9;transition:transform .3s}
+.y3-back{display:block;width:100%;height:100%;background:url(/assets/card-back.svg) center/cover;animation:y3breathe 2.6s ease-in-out infinite}
+.y3-card:not(.open):hover .y3-face{transform:translateY(-4px)}
+.y3-face img{display:block;width:100%;height:100%;object-fit:contain}
+.y3-face img.rev{transform:rotate(180deg)}
+.y3-card.open .y3-face{animation:y3flip .45s ease}
+.y3-name{font-size:.9rem;text-align:center;line-height:1.3;color:var(--text-dim)}
+.y3-name em{display:block;font-style:normal;margin-top:4px;font-size:.85rem;padding:2px 10px;border-radius:20px;border:1px solid}
+.y3-name em.v-yes,.y3-name em.v-leanyes{color:var(--good);border-color:var(--good)}
+.y3-name em.v-unclear{color:var(--mid);border-color:var(--mid)}
+.y3-name em.v-leanno,.y3-name em.v-no{color:var(--bad);border-color:var(--bad)}
+#y3-result{display:none;scroll-margin-top:96px;text-align:center}
+#y3-result p{text-align:left}
+.y3-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@keyframes y3flip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+@keyframes y3breathe{50%{filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){.y3-back,.y3-card.open .y3-face{animation:none}}

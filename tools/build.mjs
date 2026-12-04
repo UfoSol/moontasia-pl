@@ -467,8 +467,8 @@ for (const c of CARDS) {
   };
   write("znaczenie-kart/index.html", page({
     path: "/znaczenie-kart/",
-    title: "Karty tarota – znaczenie wszystkich 78 kart z opisami | Moontasia",
-    description: "Znaczenie wszystkich 78 kart tarota: Wielkie Arkana, Kielichy, Miecze, Buławy i Pentakle. Karta prosta i odwrócona, tak/nie, rada i karta dnia.",
+    title: "Karty tarota – znaczenie wszystkich 78 kart z obrazkami | Moontasia",
+    description: "Znaczenie kart tarota z obrazkami: Wielkie Arkana, Kielichy, Miecze, Buławy i Pentakle. Każda karta: prosta i odwrócona, w miłości, jako przyszłość i rada, tak/nie.",
     css: ["/assets/cards.css"], ld: [bc.ld, listLd, faq.ld], body,
   }));
   addToSitemap("/znaczenie-kart/", "0.9");
@@ -641,20 +641,21 @@ if (NL_ON) {
       ${t.form}
   </div>
   ${t.result}
-  <div class="disclaimer">Obliczenia wykonywane są w Twojej przeglądarce, a dane nie są nigdzie wysyłane. Astrologia i numerologia to narzędzia do refleksji i samopoznania, a nie nauka ani przepowiednia.</div>
+  <div class="disclaimer">${t.disclaimer || "Obliczenia wykonywane są w Twojej przeglądarce, a dane nie są nigdzie wysyłane. Astrologia i numerologia to narzędzia do refleksji i samopoznania, a nie nauka ani przepowiednia."}</div>
   <article class="prose">
     ${t.article}
-    <h2>Inne kalkulatory</h2>
+    <h2>${t.tarot ? "Inne odczyty i kalkulatory" : "Inne kalkulatory"}</h2>
     <div class="tool-links">${others.map(([u, n, d]) => `<a href="${u}"><b>${n}</b><small>${d}</small></a>`).join("")}</div>
     ${faq.html}
   </article>
 </main>
 <div id="tooltip"></div>
-${t.major ? `<script>window.MAJOR=${JSON.stringify(MAJOR)};</script>` : ""}`;
+${t.major ? `<script>window.MAJOR=${JSON.stringify(MAJOR)};</script>` : ""}
+${t.tarot ? `<script>window.CARD_META=${JSON.stringify(CARDS.map(c => ({ url: c.url, img: webp(c.file, "m") })))};</script>` : ""}`;
     const appLd = { "@context": "https://schema.org", "@type": "WebApplication", name: t.appName, url: SITE + t.path, applicationCategory: "LifestyleApplication", operatingSystem: "Wszystkie", inLanguage: "pl-PL", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "PLN" } };
     write(t.path.slice(1) + "index.html", page({
       path: t.path, title: t.title, description: t.description, css: ["/assets/matryca.css"],
-      scripts: ["/assets/matryca.js", "/assets/astro.js"], ld: [appLd, bc.ld, faq.ld], body,
+      scripts: t.tarot ? ["/data.js", "/assets/yn3.js"] : ["/assets/matryca.js", "/assets/astro.js"], ld: [appLd, bc.ld, faq.ld], body,
     }));
     addToSitemap(t.path, "0.9");
   }
@@ -673,7 +674,7 @@ for (const p of MANUAL_PAGES) {
 
 // ---------- wersje plików CSS/JS (żeby przeglądarki nie trzymały starych stylów) ----------
 import crypto from "node:crypto";
-const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "blog/blog.css", "app.js", "data.js"];
+const ASSETS = ["love.js", "assets/newsletter.js", "assets/home.css", "assets/home.js", "assets/site.css", "assets/tarot.css", "assets/cards.css", "assets/matryca.css", "assets/nav.js", "assets/consent.js", "assets/matryca.js", "assets/astro.js", "assets/yn3.js", "blog/blog.css", "app.js", "data.js"];
 const version = f => crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, f))).digest("hex").slice(0, 8);
 const VERSIONS = Object.fromEntries(ASSETS.map(f => [f, version(f)]));
 function allHtml(dir) {

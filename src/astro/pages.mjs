@@ -9,6 +9,88 @@ const cityRow = id => `<div class="fld"><label for="${id}">Miejsce urodzenia</la
 
 export const ASTRO_PAGES = [
   {
+    path: "/ogon-karmiczny/",
+    crumb: "Ogon karmiczny",
+    menu: ["Ogon karmiczny", "kalkulator lekcji karmicznych"],
+    title: "Ogon karmiczny kalkulator – oblicz karmiczny ogon z daty urodzenia | Moontasia",
+    description: "Darmowy kalkulator ogona karmicznego z matrycy przeznaczenia: wpisz datę urodzenia i poznaj swoje trzy karmiczne arkany z opisem, co powtarzasz i jaka lekcja jest do domknięcia.",
+    h1: "Ogon karmiczny – kalkulator online",
+    aka: "karmiczny ogon · ogon karmiczny w matrycy · lekcja karmiczna",
+    lead: "Wpisz datę urodzenia, a kalkulator pokaże Twój ogon karmiczny: trzy energie z matrycy przeznaczenia, które opisują wzorce z przeszłości i lekcję do domknięcia w tym życiu.",
+    form: `<div class="frm">
+        <div class="fld"><label for="k-date">Data urodzenia</label><input type="date" id="k-date"></div>
+        <button class="go" id="k-go">Oblicz ogon karmiczny</button>
+      </div>
+      <div class="err" id="k-err"></div>`,
+    result: `<div id="k-result" style="display:none"><div class="ascres" id="k-cards"></div><div class="panel" id="k-desc" style="margin-top:14px"></div></div>`,
+    article: `
+    <h2>Czym jest ogon karmiczny?</h2>
+    <p>Ogon karmiczny to trzy punkty u dołu <a href="/matryca/">matrycy przeznaczenia</a> (macierzy przeznaczenia). Każdy z nich to jedna z 22 energii, czyli Wielkich Arkanów tarota. Razem opisują wzorce, które przynosisz z przeszłości i z rodu, oraz lekcję, która powtarza się w Twoim życiu, dopóki jej nie przepracujesz.</p>
+    <h2>Jak kalkulator liczy ogon karmiczny?</h2>
+    <ol>
+      <li>A = dzień urodzenia, B = miesiąc, C = suma cyfr roku. Liczby większe niż 22 redukuje się, sumując cyfry.</li>
+      <li>D = A + B + C, I = A + D, a środek ogona = I + D (każdy wynik zredukowany do 1–22).</li>
+      <li>Ogon karmiczny to trzy liczby: <strong>I – środek – D</strong>.</li>
+    </ol>
+    <p><strong>Przykład:</strong> 14.03.1992 → A = 14, B = 3, C = 21, D = 11, I = 7, środek = 18. Ogon karmiczny: 7 – 18 – 11.</p>
+    <h2>Jak czytać wynik?</h2>
+    <ul>
+      <li><strong>Pierwsza liczba:</strong> źródło wzorca, skąd się wziął.</li>
+      <li><strong>Środkowa liczba:</strong> jak wzorzec przejawia się na co dzień.</li>
+      <li><strong>Ostatnia liczba:</strong> lekcja do domknięcia. Gdy ją przepracujesz, ta energia staje się Twoją siłą.</li>
+    </ul>
+    <p>Więcej przykładów i wskazówek znajdziesz w artykule <a href="/blog/ogon-karmiczny/">Ogon karmiczny: jak go obliczyć i odczytać</a>, a znaczenie wszystkich liczb w artykule <a href="/blog/arkana-w-matrycy-przeznaczenia/">Energie w matrycy przeznaczenia 1–22</a>.</p>`,
+    faq: [
+      ["Jak obliczyć ogon karmiczny?", "Z daty urodzenia: A to dzień, B miesiąc, C suma cyfr roku. Potem D = A + B + C, I = A + D i środek = I + D, wszystko zredukowane do liczb od 1 do 22. Ogon karmiczny to trzy liczby I – środek – D. Kalkulator na tej stronie zrobi to za Ciebie i pokaże każdy krok."],
+      ["Czy ogon karmiczny i karmiczny ogon to to samo?", "Tak, to dwie nazwy tej samej części matrycy przeznaczenia."],
+      ["Czy ogon karmiczny to coś złego?", "Nie. To tematy do przepracowania, a nie wyrok. Każda energia ogona ma stronę „w minusie”, która się powtarza, i stronę „w plusie”, która pokazuje kierunek przemiany."],
+      ["Gdzie zobaczę pełną matrycę?", "W <a href=\"/matryca/\">kalkulatorze matrycy przeznaczenia</a>. Pokazuje ogon karmiczny razem z talentami, linią miłości i pieniędzy oraz cyklami życia."],
+    ],
+    appName: "Kalkulator ogona karmicznego",
+  },
+  {
+    path: "/tarot-tak-nie-3-karty/",
+    crumb: "Tarot tak nie z 3 kart",
+    menu: ["Tarot tak/nie z 3 kart", "pewniejsza odpowiedź z trzech kart"],
+    title: "Tarot tak nie 3 karty – darmowa odpowiedź z trzech kart online | Moontasia",
+    description: "Tarot tak nie na 3 karty online za darmo: zadaj pytanie, wylosuj trzy karty i zobacz, ile z nich mówi „tak”, a ile „nie”. Odpowiedź z wyjaśnieniem każdej karty.",
+    h1: "Tarot tak nie – 3 karty",
+    aka: "tarot tak czy nie · odpowiedź z trzech kart · wyrocznia tak nie",
+    lead: "Jedna karta daje szybką odpowiedź, trzy karty pewniejszą. Zadaj pytanie, wylosuj trzy karty i zobacz, w którą stronę przechyla się odpowiedź.",
+    form: `<div class="fld" style="max-width:560px;margin:0 auto"><label for="y3-q">Twoje pytanie (tak lub nie)</label><input type="text" id="y3-q" placeholder="np. Czy to dobry moment na zmianę pracy?" style="width:100%"></div>
+      <p id="y3-echo"></p>
+      <div class="y3-cards" id="y3-cards">
+        <div class="y3-card"><span class="y3-pos">Przeszłość / tło sprawy</span><span class="y3-face"><span class="y3-back"></span></span></div>
+        <div class="y3-card"><span class="y3-pos">Teraźniejszość / sedno</span><span class="y3-face"><span class="y3-back"></span></span></div>
+        <div class="y3-card"><span class="y3-pos">Kierunek / wynik</span><span class="y3-face"><span class="y3-back"></span></span></div>
+      </div>
+      <div class="y3-btns"><button class="go" id="y3-go">Wylosuj 3 karty</button><button class="go" id="y3-all" style="background:transparent;border:1px solid var(--accent)">Odkryj wszystkie</button></div>
+      <p class="hint"><label><input type="checkbox" id="y3-rev" checked> także karty odwrócone</label> · Po wylosowaniu dotknij każdej karty, aby ją odkryć.</p>`,
+    result: `<div class="panel" id="y3-result"><div class="verdict-row" style="margin:6px 0 14px"><span class="verdict-badge" id="y3-verdict"></span></div><div id="y3-text"></div>
+      <p style="margin-top:14px">Chcesz szybszej odpowiedzi? Wylosuj jedną kartę w <a href="/tarot-tak-nie/">tarocie tak/nie</a>. A na pytania otwarte wybierz <a href="/rozklad-3-karty/">rozkład na 3 karty</a>.</p></div>`,
+    disclaimer: "Losowanie odbywa się w Twojej przeglądarce, a pytania nie są nigdzie wysyłane. Odpowiedź opiera się na tradycyjnych skojarzeniach kart z „tak” i „nie”. Potraktuj ją jako inspirację, nie ostateczne rozstrzygnięcie.",
+    article: `
+    <h2>Jak działa tarot tak nie na 3 karty?</h2>
+    <p>Każda z 78 kart tarota ma tradycyjne skojarzenie z odpowiedzią: tak, raczej tak, niejasne, raczej nie albo nie. W wersji z trzema kartami liczymy, w którą stronę przechyla się cały rozkład. Dzięki temu jedna przypadkowa karta nie przesądza o wyniku, a Ty widzisz też, co sprzyja sprawie, a co jej przeszkadza.</p>
+    <ul>
+      <li><strong>Karta 1, tło sprawy:</strong> skąd wzięła się sytuacja.</li>
+      <li><strong>Karta 2, sedno:</strong> co dzieje się teraz.</li>
+      <li><strong>Karta 3, kierunek:</strong> dokąd zmierza sprawa. Ma największą wagę.</li>
+    </ul>
+    <h2>Jak liczymy odpowiedź?</h2>
+    <p>Każda karta dostaje punkty: „tak” +2, „raczej tak” +1, „niejasne” 0, „raczej nie” −1 i „nie” −2. Suma trzech kart daje odpowiedź końcową: od wyraźnego „tak” do wyraźnego „nie”.</p>
+    <h2>Jedna karta czy trzy?</h2>
+    <p>Jedna karta w <a href="/tarot-tak-nie/">tarocie tak/nie</a> sprawdzi się przy prostych, szybkich pytaniach. Trzy karty wybierz, gdy sprawa jest ważna i chcesz zobaczyć, co za odpowiedzią stoi. Lista odpowiedzi tak/nie dla wszystkich 78 kart jest na stronie <a href="/tarot-tak-nie/">tarot tak nie</a>, a wskazówki, jak pytać, w artykule <a href="/blog/tarot-tak-czy-nie/">Tarot tak czy nie: jak pytać karty</a>.</p>`,
+    faq: [
+      ["Czy tarot tak nie na 3 karty jest za darmo?", "Tak. Losowanie i odpowiedź są bezpłatne i nie wymagają rejestracji."],
+      ["Co jeśli karty dają różne odpowiedzi?", "To częste i bardzo wartościowe. Odpowiedź końcowa wynika z sumy, ale karta, która się wyłamuje, podpowiada, co może zmienić wynik albo o co trzeba zadbać."],
+      ["Która karta jest najważniejsza?", "Trzecia, bo opisuje kierunek, w którym zmierza sprawa."],
+      ["Czy mogę losować kilka razy?", "Tradycja tarota zaleca przyjęcie pierwszej odpowiedzi. Losowanie do skutku, aż wyjdzie „tak”, odbiera odczytowi sens."],
+    ],
+    appName: "Tarot tak nie z 3 kart",
+    tarot: true,
+  },
+  {
     path: "/znak-ksiezyca/",
     crumb: "Znak Księżyca",
     menu: ["Znak Księżyca", "Twoje emocje i potrzeby"],
@@ -56,7 +138,7 @@ export const ASTRO_PAGES = [
     path: "/karta-urodzenia/",
     crumb: "Karta urodzenia",
     menu: ["Karta urodzenia w tarocie", "karta duszy i karta roku"],
-    title: "Karta urodzenia tarot – oblicz kartę duszy i kartę roku za darmo | Moontasia",
+    title: "Karta urodzenia i karta roku 2027 – kalkulator tarota za darmo | Moontasia",
     description: "Karta urodzenia w tarocie z daty urodzenia: poznaj swoją kartę osobowości i kartę duszy z Wielkich Arkanów oraz kartę roku. Darmowy kalkulator z opisem kart.",
     h1: "Karta urodzenia w tarocie",
     aka: "karta duszy · karta osobowości · karta roku",

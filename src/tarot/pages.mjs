@@ -226,6 +226,7 @@ export const TOOLS = [
   { href: "/tarot-milosny/", name: "Tarot miłosny", desc: "Ty, druga osoba i wasza relacja: co karty mówią o uczuciach." },
   { href: "/rozklad-5-kart/", name: "Krzyż z 5 kart", desc: "Sytuacja, przyczyna, cel i kierunek, w którym zmierza sprawa." },
   { href: "/tarot-tak-nie/", name: "Tarot tak / nie", desc: "Szybka odpowiedź na konkretne pytanie z jednej karty." },
+  { href: "/tarot-tak-nie-3-karty/", name: "Tarot tak / nie z 3 kart", desc: "Pewniejsza odpowiedź: ile kart mówi „tak”, a ile „nie”." },
   { href: "/karta-dnia/", name: "Karta dnia", desc: "Krótka wskazówka i energia na dzisiejszy dzień." },
   { href: "/znaczenie-kart/", name: "Znaczenie kart", desc: "Opis wszystkich 78 kart: prosta, odwrócona, tak/nie." },
   { href: "/matryca/", name: "Matryca przeznaczenia", desc: "Twoje energie, ogon karmiczny i linia pieniędzy z daty urodzenia." },
@@ -311,9 +312,9 @@ export const TAROT_PAGES = [
     path: "/rozklad-5-kart/",
     spread: "five",
     tabLabel: "Krzyż z 5 kart",
-    title: "Rozkład tarota na 5 kart (krzyż) online – darmowy odczyt | Moontasia",
-    description: "Krzyż z 5 kart tarota online: aktualna sytuacja, przeszłość, przyszłość, cel i przyczyna. Wylosuj karty i przeczytaj pełną interpretację za darmo.",
-    h1: "Rozkład tarota na 5 kart – krzyż",
+    title: "Tarot 5 kart online za darmo – rozkład krzyż z 5 kart | Moontasia",
+    description: "Tarot z 5 kart online za darmo: rozkład krzyż pokazuje sytuację, przeszłość, przyszłość, cel i przyczynę. Wylosuj 5 kart i przeczytaj pełną interpretację, bez rejestracji.",
+    h1: "Tarot 5 kart – rozkład krzyż online",
     lead: "Pięć kart ułożonych w krzyż pokazuje pełny obraz sprawy: skąd się wzięła, co się dzieje teraz, dokąd zmierza i jaki jest jej głębszy sens.",
     panel: PANEL_FIVE,
     content: `
@@ -342,7 +343,7 @@ export const TAROT_PAGES = [
     path: "/tarot-tak-nie/",
     spread: "one",
     tabLabel: "Tak / Nie",
-    title: "Tarot tak nie online – darmowa odpowiedź z jednej karty | Moontasia",
+    title: "Tarot tak czy nie online – darmowa odpowiedź z kart | Moontasia",
     description: "Tarot tak nie online za darmo: zadaj pytanie, wylosuj kartę i poznaj odpowiedź: tak, raczej tak, niejasne, raczej nie lub nie. Plus lista 78 kart tarota tak/nie.",
     h1: "Tarot tak nie online – zapytaj karty za darmo",
     lead: "Masz konkretne pytanie? Wylosuj jedną kartę i sprawdź, czy odpowiedź brzmi tak, nie, czy sprawa nie jest jeszcze przesądzona.",
@@ -350,6 +351,7 @@ export const TAROT_PAGES = [
     content: `
       <h2>Jak działa tarot tak nie online?</h2>
       <p>Każda z 78 kart tarota ma tradycyjne skojarzenie z odpowiedzią twierdzącą lub przeczącą. Karty takie jak Słońce, Gwiazda czy As Kielichów sprzyjają odpowiedzi „tak”, a Wieża czy Dziesiątka Mieczy wskazują na „nie”. Znaczenie zmienia się, gdy karta jest odwrócona. Oprócz werdyktu dostajesz też opis karty, który podpowiada, <strong>dlaczego</strong> odpowiedź brzmi tak, a nie inaczej.</p>
+      <p>Chcesz pewniejszej odpowiedzi? Wypróbuj <a href="/tarot-tak-nie-3-karty/">tarot tak nie z 3 kart</a>: zobaczysz, ile kart mówi „tak”, a ile „nie”.</p>
       <h2>Pięć możliwych odpowiedzi</h2>
       <ul>
         <li><strong>Tak:</strong> energia karty wyraźnie sprzyja sprawie.</li>
