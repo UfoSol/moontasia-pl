@@ -16,6 +16,7 @@ import vm from "node:vm";
 import { TAROT_PAGES, toolLinks } from "../src/tarot/pages.mjs";
 import { POSTS } from "../src/blog/posts.mjs";
 import { NEWSLETTER } from "../src/newsletter.mjs";
+import { headerFor } from "../src/partials/nav.mjs";
 import { ASTRO_PAGES } from "../src/astro/pages.mjs";
 import { IMAGE_ALT } from "../src/blog/images.mjs";
 import { SYMBOLS, CATEGORIES } from "../src/sennik/symbols.mjs";
@@ -34,7 +35,7 @@ const write = (p, content) => {
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const stripTags = s => String(s).replace(/<[^>]+>/g, "");
 
-const HEADER = read("src/partials/header.html").trim();
+
 const MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
 const plDate = d => { const [y, m, day] = d.split("-").map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
 const POSTS_SORTED = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
@@ -153,7 +154,7 @@ ${ld.filter(Boolean).map(jsonLd).join("\n")}
 </head>
 <body>
 <!--HEADER-->
-${HEADER}
+${headerFor(p)}
 <!--/HEADER-->
 ${body}
 <!--FOOTER-->
@@ -877,7 +878,7 @@ const MANUAL_PAGES = ["matryca/index.html", "matryca-partnerska/index.html", "as
 for (const p of MANUAL_PAGES) {
   if (!fs.existsSync(path.join(ROOT, p))) continue;
   let s = read(p);
-  s = s.replace(/<!--HEADER-->[\s\S]*?<!--\/HEADER-->/, `<!--HEADER-->\n${HEADER}\n<!--/HEADER-->`);
+  s = s.replace(/<!--HEADER-->[\s\S]*?<!--\/HEADER-->/, `<!--HEADER-->\n${headerFor(p === "404.html" ? "/404" : "/" + p.replace(/index\.html$/, ""))}\n<!--/HEADER-->`);
   s = s.replace(/<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->/, `<!--FOOTER-->\n${FOOTER}\n<!--/FOOTER-->`);
   write(p, s);
   if (p !== "404.html") addToSitemap("/" + p.replace(/index\.html$/, ""), "0.9");

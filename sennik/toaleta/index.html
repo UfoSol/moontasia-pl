@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/logo/favicon.png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=3ed5337a">
+<link rel="stylesheet" href="/assets/site.css?v=b56dd852">
 <link rel="stylesheet" href="/assets/cards.css?v=c7157de2">
 <link rel="stylesheet" href="/assets/matryca.css?v=139b5aa2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://moontasia.pl/"},{"@type":"ListItem","position":2,"name":"Sennik","item":"https://moontasia.pl/sennik/"},{"@type":"ListItem","position":3,"name":"Toaleta","item":"https://moontasia.pl/sennik/toaleta/"}]}</script>
@@ -28,50 +28,11 @@
 <header class="site-header">
   <div class="bar">
     <a class="logo" href="/" aria-label="Moontasia – strona główna"><img src="/logo/moontasia-purple.png" alt="Moontasia" width="150" height="42"></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars"></span> Menu</button>
-    <nav class="main-nav" id="main-nav" aria-label="Menu główne">
-      <ul>
-        <li class="has-drop">
-          <button class="drop-btn" type="button" aria-expanded="false">Tarot</button>
-          <span class="drop-label">Tarot</span>
-          <div class="dropdown">
-            <span class="drop-head">Odczyty online</span>
-            <a href="/rozklad-3-karty/">Rozkład na 3 karty<small>przeszłość, teraźniejszość, przyszłość</small></a>
-            <a href="/tarot-milosny/">Tarot miłosny<small>Ty, druga osoba i wasza relacja</small></a>
-            <a href="/rozklad-5-kart/">Krzyż z 5 kart<small>pełny obraz sytuacji</small></a>
-            <a href="/tarot-tak-nie/">Tarot tak / nie<small>szybka odpowiedź z jednej karty</small></a>
-            <a href="/tarot-tak-nie-3-karty/">Tarot tak / nie z 3 kart<small>pewniejsza odpowiedź</small></a>
-            <a href="/karta-dnia/">Karta dnia<small>wskazówka na dziś</small></a>
-            <span class="drop-head">Wiedza</span>
-            <a href="/znaczenie-kart/">Znaczenie kart<small>opis wszystkich 78 kart</small></a>
-            <a href="/zapisane-odczyty/">Zapisane odczyty<small>Twoje odczyty w tej przeglądarce</small></a>
-          </div>
-        </li>
-        <li class="has-drop">
-          <button class="drop-btn" type="button" aria-expanded="false">Astrologia i numerologia</button>
-          <span class="drop-label">Astrologia i numerologia</span>
-          <div class="dropdown">
-            <span class="drop-head">Numerologia</span>
-            <a href="/matryca/">Matryca przeznaczenia<small>Twoje energie z daty urodzenia</small></a>
-            <a href="/matryca-partnerska/">Matryca partnerska<small>zgodność i energia pary</small></a>
-            <a href="/ogon-karmiczny/">Ogon karmiczny<small>kalkulator lekcji karmicznych</small></a>
-            <a href="/karta-urodzenia/">Karta urodzenia w tarocie<small>karta duszy i karta roku</small></a>
-            <a href="/liczba-drogi-zycia/">Liczba drogi życia<small>numerologia i rok osobisty</small></a>
-            <a href="/numerologia-imienia/">Numerologia imienia<small>liczba imienia i duszy</small></a>
-            <span class="drop-head">Astrologia</span>
-            <a href="/horoskop/">Horoskop dzienny<small>karta tarota na dziś dla Twojego znaku</small></a>
-            <a href="/ascendent/">Kalkulator ascendentu<small>znak wschodzący, Słońce i MC</small></a>
-            <a href="/znak-ksiezyca/">Znak Księżyca<small>Twoje emocje i potrzeby</small></a>
-            <a href="/zgodnosc-znakow/">Zgodność znaków zodiaku<small>czy pasujecie do siebie?</small></a>
-            <a href="/horoskop-chinski/">Horoskop chiński<small>Twój znak i rok Kozy 2027</small></a>
-          </div>
-        </li>
-        <li><a href="/sennik/">Sennik</a></li>
-        <li><a href="/blog/">Blog</a></li>
-      </ul>
-    </nav>
+    <nav class="pill-nav" aria-label="Menu główne"><a href="/rozklad-3-karty/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M12 8.2l1.1 2.3 2.5.4-1.8 1.7.4 2.5L12 14l-2.2 1.1.4-2.5-1.8-1.7 2.5-.4z"/></svg><span>Tarot</span></a><a href="/horoskop/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></svg><span>Astrologia</span></a><a href="/matryca/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4.5 9h15M3.5 15h15"/></svg><span>Numerologia</span></a><a href="/sennik/" class="on" aria-current="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.5A9 9 0 0 1 15.5 3.5z"/><path d="M7 5l.5 1.3L9 7l-1.5.5L7 9l-.5-1.5L5 7l1.5-.7z"/></svg><span>Sennik</span></a><a href="/blog/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg><span>Blog</span></a></nav>
   </div>
 </header>
+
+<nav class="tabbar" aria-label="Menu główne"><a href="/rozklad-3-karty/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M12 8.2l1.1 2.3 2.5.4-1.8 1.7.4 2.5L12 14l-2.2 1.1.4-2.5-1.8-1.7 2.5-.4z"/></svg><span>Tarot</span></a><a href="/horoskop/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></svg><span>Astrologia</span></a><a href="/matryca/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4.5 9h15M3.5 15h15"/></svg><span>Numerologia</span></a><a href="/sennik/" class="on" aria-current="true"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 14.5A9 9 0 0 1 15.5 3.5z"/><path d="M7 5l.5 1.3L9 7l-1.5.5L7 9l-.5-1.5L5 7l1.5-.7z"/></svg><span>Sennik</span></a><a href="/blog/"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg><span>Blog</span></a></nav>
 <!--/HEADER-->
 <main class="page narrow">
   <nav class="breadcrumbs" aria-label="Okruszki"><ol><li><a href="/">Strona główna</a></li><li><a href="/sennik/">Sennik</a></li><li aria-current="page">Toaleta</li></ol></nav>
@@ -181,7 +142,7 @@
   </div>
   <div class="copy">© Moontasia · moontasia.pl · Tarot i matryca przeznaczenia mają charakter rozrywkowy i refleksyjny, nie zastępują porady specjalisty. · <a href="/polityka-prywatnosci/">Polityka prywatności</a> · <a href="#" data-cookie-settings>Ustawienia cookies</a></div>
 </footer>
-<script src="/assets/nav.js?v=f6e85c17" defer></script>
+<script src="/assets/nav.js?v=ca6fe30e" defer></script>
 <script src="/assets/consent.js?v=dc26411b" defer></script>
 <!--/FOOTER-->
 
